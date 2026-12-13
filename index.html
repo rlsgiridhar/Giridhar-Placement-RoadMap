@@ -1524,8 +1524,38 @@
       function codeId(dayNum, idx) { return `day-${dayNum}-code-${idx}`; }
       function mcrtItemId(dayNum, idx) { return `day-${dayNum}-mcrt-${idx}`; }
 
+      function getDayTaskIds(d) {
+        const ids = [];
+        if (d.concepts) d.concepts.forEach((_, i) => ids.push(conceptId(d.day, i)));
+        if (d.problemGroups) {
+          d.problemGroups.forEach((grp, gIdx) => {
+            grp.items.forEach((_, pIdx) => ids.push(probId(d.day, gIdx, pIdx)));
+          });
+        }
+        if (d.codeYourself) d.codeYourself.forEach((_, i) => ids.push(codeId(d.day, i)));
+        if (d.mcrtChecklist) d.mcrtChecklist.forEach((_, i) => ids.push(mcrtItemId(d.day, i)));
+        return ids;
+      }
+
+      function setDayComplete(dayNum, isDone) {
+        const d = DAYS_25.find(x => x.day === dayNum);
+        if (!d) return;
+        state.checks[dayCheckId(dayNum)] = !!isDone;
+        getDayTaskIds(d).forEach(id => { state.checks[id] = !!isDone; });
+      }
+
+      function syncDayFromSubtasks(dayNum) {
+        const d = DAYS_25.find(x => x.day === dayNum);
+        if (!d) return;
+        const ids = getDayTaskIds(d);
+        if (ids.length > 0) {
+          state.checks[dayCheckId(dayNum)] = ids.every(id => !!state.checks[id]);
+        }
+      }
+
       function computeStats() {
         let daysDone = 0;
+        let dayWeightedSum = 0;
         let conceptsTotal = 0, conceptsDone = 0;
         let probsTotal = 0, probsDone = 0;
         let basicTotal = 0, basicDone = 0;
@@ -1535,7 +1565,13 @@
         let mcrtChkTotal = 0, mcrtChkDone = 0;
 
         DAYS_25.forEach(d => {
-          if (state.checks[dayCheckId(d.day)]) daysDone++;
+          const dayIds = getDayTaskIds(d);
+          const dayDoneCount = dayIds.filter(id => !!state.checks[id]).length;
+          const isFullDay = !!state.checks[dayCheckId(d.day)] || (dayIds.length > 0 && dayDoneCount === dayIds.length);
+          if (isFullDay) daysDone++;
+          const dayFrac = isFullDay ? 1 : (dayIds.length > 0 ? (dayDoneCount / dayIds.length) : 0);
+          dayWeightedSum += dayFrac;
+
           if (d.concepts) {
             d.concepts.forEach((_, i) => {
               conceptsTotal++;
@@ -1568,14 +1604,6 @@
           }
         });
 
-        let modTotal = 0, modDone = 0;
-        SMART_CODER_MODULES.forEach(mod => {
-          mod.items.forEach((_, i) => {
-            modTotal++;
-            if (state.checks[`${mod.id}-${i}`]) modDone++;
-          });
-        });
-
         let cwlTotal = 0, cwlDone = 0;
         CODE_WITHOUT_LOOKING.forEach((cat, ci) => {
           cat.items.forEach((_, ii) => {
@@ -1584,20 +1612,11 @@
           });
         });
 
-        let postMcrtTotal = 0, postMcrtDone = 0;
-        POST_MCRT_STEPS.forEach((_, i) => {
-          postMcrtTotal++;
-          if (state.checks[`post-mcrt-${i}`]) postMcrtDone++;
-        });
-
-        let ttTotal = DAILY_TIMETABLE.length;
-        let ttDone = DAILY_TIMETABLE.filter(t => !!state.dailyTimetable[t.id]).length;
-
-        const totalUnits = DAYS_25.length + conceptsTotal + probsTotal + codeTotal + mcrtChkTotal + modTotal + cwlTotal + postMcrtTotal + ttTotal;
-        const doneUnits = daysDone + conceptsDone + probsDone + codeDone + mcrtChkDone + modDone + cwlDone + postMcrtDone + ttDone;
-        const rawPct = totalUnits ? (doneUnits / totalUnits) * 100 : 0;
-        const overallPct = doneUnits === 0 ? 0 : (doneUnits === totalUnits ? 100 : Number(rawPct.toFixed(1)));
-        const overallPctStr = doneUnits === 0 ? '0%' : (doneUnits === totalUnits ? '100%' : rawPct.toFixed(1).replace(/\.0$/, '') + '%');
+        const totalUnits = conceptsTotal + probsTotal + codeTotal + mcrtChkTotal;
+        const doneUnits = conceptsDone + probsDone + codeDone + mcrtChkDone;
+        const rawPct = (dayWeightedSum / DAYS_25.length) * 100;
+        const overallPct = dayWeightedSum === 0 ? 0 : (daysDone === DAYS_25.length ? 100 : Number(rawPct.toFixed(1)));
+        const overallPctStr = dayWeightedSum === 0 ? '0%' : (daysDone === DAYS_25.length ? '100%' : rawPct.toFixed(1).replace(/\.0$/, '') + '%');
 
         return {
           daysDone, daysTotal: DAYS_25.length,
@@ -2490,12 +2509,24 @@
       const resetModal = document.getElementById('resetModal');
       document.getElementById('btnResetModal').addEventListener('click', () => resetModal.classList.add('open'));
       document.getElementById('btnCancelReset').addEventListener('click', () => resetModal.classList.remove('open'));
+      resetModal.addEventListener('click', e => {
+        if (e.target === resetModal) resetModal.classList.remove('open');
+      });
       document.getElementById('btnConfirmReset').addEventListener('click', () => {
+        const keepView = state.activeView || 'overview';
         localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem('placement_roadmap_2026_v1');
         state = defaultState();
+        state.activeView = keepView;
         saveState();
+        document.querySelectorAll('.filter-pill').forEach(p => {
+          p.classList.toggle('active', p.getAttribute('data-filter') === 'all');
+        });
+        searchInput.value = '';
+        searchDropdown.classList.remove('open');
+        searchDropdown.innerHTML = '';
         resetModal.classList.remove('open');
-        renderActiveView();
+        navigateTo(keepView);
         showToast('All progress and mistake logs cleared.');
       });
 
@@ -2530,7 +2561,7 @@
         if (compNext) {
           const cur = Number(compNext.getAttribute('data-cur'));
           const nxt = Number(compNext.getAttribute('data-next'));
-          state.checks[dayCheckId(cur)] = true;
+          setDayComplete(cur, true);
           state.selectedDay = nxt;
           saveState();
           renderRoadmap();
@@ -2547,6 +2578,7 @@
           const items = dayObj.problemGroups[gIdx].items;
           const allChecked = items.every((_, pIdx) => !!state.checks[probId(dNum, gIdx, pIdx)]);
           items.forEach((_, pIdx) => { state.checks[probId(dNum, gIdx, pIdx)] = !allChecked; });
+          syncDayFromSubtasks(dNum);
           saveState();
           renderRoadmap();
           updateGlobalHeader();
@@ -2591,7 +2623,14 @@
       contentArea.addEventListener('change', e => {
         const chkId = e.target.getAttribute('data-chk-id');
         if (chkId) {
-          state.checks[chkId] = e.target.checked;
+          const dayDoneMatch = chkId.match(/^day-(\d+)-done$/);
+          const subTaskMatch = chkId.match(/^day-(\d+)-(?:con|g\d+-p|code|mcrt)/);
+          if (dayDoneMatch) {
+            setDayComplete(Number(dayDoneMatch[1]), e.target.checked);
+          } else {
+            state.checks[chkId] = e.target.checked;
+            if (subTaskMatch) syncDayFromSubtasks(Number(subTaskMatch[1]));
+          }
           saveState();
           renderActiveView();
           if (e.target.checked) showToast('Saved!');

@@ -1526,14 +1526,22 @@
 
       function computeStats() {
         let daysDone = 0;
+        let conceptsTotal = 0, conceptsDone = 0;
         let probsTotal = 0, probsDone = 0;
         let basicTotal = 0, basicDone = 0;
         let primaryTotal = 0, primaryDone = 0;
         let extraTotal = 0, extraDone = 0;
         let codeTotal = 0, codeDone = 0;
+        let mcrtChkTotal = 0, mcrtChkDone = 0;
 
         DAYS_25.forEach(d => {
           if (state.checks[dayCheckId(d.day)]) daysDone++;
+          if (d.concepts) {
+            d.concepts.forEach((_, i) => {
+              conceptsTotal++;
+              if (state.checks[conceptId(d.day, i)]) conceptsDone++;
+            });
+          }
           if (d.problemGroups) {
             d.problemGroups.forEach((grp, gIdx) => {
               grp.items.forEach((_, pIdx) => {
@@ -1552,6 +1560,20 @@
               if (state.checks[codeId(d.day, cIdx)]) codeDone++;
             });
           }
+          if (d.mcrtChecklist) {
+            d.mcrtChecklist.forEach((_, i) => {
+              mcrtChkTotal++;
+              if (state.checks[mcrtItemId(d.day, i)]) mcrtChkDone++;
+            });
+          }
+        });
+
+        let modTotal = 0, modDone = 0;
+        SMART_CODER_MODULES.forEach(mod => {
+          mod.items.forEach((_, i) => {
+            modTotal++;
+            if (state.checks[`${mod.id}-${i}`]) modDone++;
+          });
         });
 
         let cwlTotal = 0, cwlDone = 0;
@@ -1562,19 +1584,33 @@
           });
         });
 
-        const totalUnits = DAYS_25.length + probsTotal + codeTotal;
-        const doneUnits = daysDone + probsDone + codeDone;
-        const overallPct = totalUnits ? Math.round((doneUnits / totalUnits) * 100) : 0;
+        let postMcrtTotal = 0, postMcrtDone = 0;
+        POST_MCRT_STEPS.forEach((_, i) => {
+          postMcrtTotal++;
+          if (state.checks[`post-mcrt-${i}`]) postMcrtDone++;
+        });
+
+        let ttTotal = DAILY_TIMETABLE.length;
+        let ttDone = DAILY_TIMETABLE.filter(t => !!state.dailyTimetable[t.id]).length;
+
+        const totalUnits = DAYS_25.length + conceptsTotal + probsTotal + codeTotal + mcrtChkTotal + modTotal + cwlTotal + postMcrtTotal + ttTotal;
+        const doneUnits = daysDone + conceptsDone + probsDone + codeDone + mcrtChkDone + modDone + cwlDone + postMcrtDone + ttDone;
+        const rawPct = totalUnits ? (doneUnits / totalUnits) * 100 : 0;
+        const overallPct = doneUnits === 0 ? 0 : (doneUnits === totalUnits ? 100 : Number(rawPct.toFixed(1)));
+        const overallPctStr = doneUnits === 0 ? '0%' : (doneUnits === totalUnits ? '100%' : rawPct.toFixed(1).replace(/\.0$/, '') + '%');
 
         return {
           daysDone, daysTotal: DAYS_25.length,
+          conceptsTotal, conceptsDone,
           probsTotal, probsDone,
           basicTotal, basicDone,
           primaryTotal, primaryDone,
           extraTotal, extraDone,
           codeTotal, codeDone,
           cwlTotal, cwlDone,
-          overallPct
+          doneUnits, totalUnits,
+          overallPct,
+          overallPctStr
         };
       }
 
@@ -1645,7 +1681,7 @@
          ===================================================================== */
       function updateGlobalHeader() {
         const st = computeStats();
-        document.getElementById('globalPct').textContent = st.overallPct + '%';
+        document.getElementById('globalPct').textContent = st.overallPctStr;
         document.querySelectorAll('#topNav [data-view]').forEach(btn => {
           btn.classList.toggle('active', btn.getAttribute('data-view') === state.activeView);
         });
@@ -1692,9 +1728,9 @@
             </div>
             <div class="card" style="min-width:230px;padding:16px 18px;">
               <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--text-muted);letter-spacing:.05em;">Overall Plan Completion</div>
-              <div style="font-size:32px;font-weight:800;color:var(--navy);line-height:1.15;margin:4px 0;">${st.overallPct}%</div>
-              <div class="progress-track" style="margin-bottom:8px;"><div class="progress-fill" style="width:${st.overallPct}%;"></div></div>
-              <div style="font-size:12px;color:var(--text-2);">${st.daysDone}/25 days • ${st.probsDone}/${st.probsTotal} problems</div>
+              <div style="font-size:32px;font-weight:800;color:var(--navy);line-height:1.15;margin:4px 0;">${st.overallPctStr}</div>
+              <div class="progress-track" style="margin-bottom:8px;"><div class="progress-fill" style="width:${st.doneUnits > 0 ? Math.max(1, st.overallPct) : 0}%;"></div></div>
+              <div style="font-size:12px;color:var(--text-2);">${st.doneUnits}/${st.totalUnits} items • ${st.daysDone}/25 days</div>
             </div>
           </div>
 
@@ -2538,6 +2574,7 @@
           DAILY_TIMETABLE.forEach(t => { state.dailyTimetable[t.id] = false; });
           saveState();
           renderTimetableAndMcrt();
+          updateGlobalHeader();
           showToast("Cleared today's timetable marks.");
           return;
         }
@@ -2565,6 +2602,7 @@
           state.dailyTimetable[ttId] = e.target.checked;
           saveState();
           renderTimetableAndMcrt();
+          updateGlobalHeader();
           return;
         }
         const mChk = e.target.getAttribute('data-mistake-chk');

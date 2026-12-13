@@ -1,0 +1,2619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>25-Day Coding &amp; DSA Study Plan | Coding 101 + Smart Coder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F8FAFC;
+      --surface-2: #F1F5F9;
+      --navy: #0F2C4C;
+      --teal: #0D9488;
+      --teal-soft: #F0FDFA;
+      --teal-border: #99F6E4;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+      --green: #15803D;
+      --green-soft: #F0FDF4;
+      --green-border: #BBF7D0;
+      --red: #DC2626;
+      --text: #0F172A;
+      --text-2: #475569;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Clean Sticky Top Navigation (Zero Sidebars) */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .top-header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--navy);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 8px;
+    }
+
+    .top-nav-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .top-nav-btn:hover { background: var(--surface); color: var(--text); }
+
+    .top-nav-btn.active {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border-color: var(--teal-border);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .progress-pill strong { color: var(--teal); }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Utility Bar */
+    .utility-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .utility-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 8px 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 200px;
+      max-width: 400px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px 7px 34px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-results-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      max-height: 380px;
+      overflow-y: auto;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      z-index: 90;
+      display: none;
+    }
+
+    .search-results-dropdown.open { display: block; }
+
+    .search-hit {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-hit:last-child { border-bottom: none; }
+    .search-hit:hover { background: var(--teal-soft); }
+    .search-hit-title { font-size: 13.5px; font-weight: 600; color: var(--text); }
+    .search-hit-sub { font-size: 11.5px; color: var(--text-muted); }
+
+    .filter-pills {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .filter-pill {
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .filter-pill.active {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .utility-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    /* Main Container */
+    .content-area {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 24px 68px;
+    }
+
+    .page-view { display: none; animation: fadeIn 0.16s ease; }
+    .page-view.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography & Headers */
+    .section-header {
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+
+    .page-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .page-subtitle {
+      font-size: 14px;
+      color: var(--text-2);
+      margin-top: 4px;
+      max-width: 760px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: var(--surface); border-color: #94A3B8; }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .btn-primary:hover { background: #163C66; border-color: #163C66; }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #FFFFFF;
+      border-color: var(--teal);
+    }
+
+    .btn-teal:hover { background: #0F766E; border-color: #0F766E; }
+
+    .btn-sm { padding: 5px 11px; font-size: 12.5px; border-radius: 7px; }
+    .btn-lg { padding: 11px 20px; font-size: 14.5px; border-radius: 10px; }
+
+    .btn-danger { color: var(--red); border-color: #FECACA; background: #FFFFFF; }
+    .btn-danger:hover { background: #FEF2F2; border-color: var(--red); }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-soft {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    /* Hero */
+    .hero-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--teal);
+      border-radius: 14px;
+      padding: 26px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-title {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--teal);
+      transition: width 0.35s ease;
+    }
+
+    /* Badges matching PDF legend */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .badge-basic { background: var(--navy); color: #FFFFFF; }
+    .badge-primary { background: var(--teal); color: #FFFFFF; }
+    .badge-extra { background: var(--amber); color: #FFFFFF; }
+    .badge-mcrt { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+    .badge-done { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-border); }
+    .badge-muted { background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); }
+
+    /* 25-Day Stepper Grid */
+    .day-stepper {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .day-chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 10px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .day-chip:hover { border-color: var(--teal); background: var(--surface); }
+    .day-chip.selected {
+      border-color: var(--navy);
+      background: var(--teal-soft);
+      box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.16);
+    }
+    .day-chip.completed {
+      border-color: var(--green-border);
+      background: var(--green-soft);
+    }
+    .day-chip.selected.completed {
+      border-color: var(--navy);
+    }
+    .day-chip.is-mcrt {
+      border-left: 3px solid var(--amber);
+    }
+    .day-chip.is-hidden-filter { display: none !important; }
+
+    /* Checkboxes */
+    .chk-wrap {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 9px;
+      cursor: pointer;
+    }
+
+    .chk-input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      border-radius: 5px;
+      border: 1.8px solid #94A3B8;
+      background: #FFFFFF;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .chk-input:hover { border-color: var(--teal); }
+    .chk-input:checked { background: var(--green); border-color: var(--green); }
+    .chk-input:checked::after {
+      content: '';
+      width: 5px;
+      height: 9px;
+      border: solid #FFFFFF;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg) translate(-1px, -1px);
+    }
+
+    /* Problem Row inside Day Card */
+    .prob-group {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      background: var(--bg);
+    }
+
+    .prob-group-head {
+      background: var(--surface);
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .prob-list {
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .prob-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .prob-item:hover { border-color: var(--teal); background: var(--surface); }
+    .prob-item.done {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--green);
+      text-decoration: line-through;
+    }
+    .prob-item.is-hidden-filter { display: none !important; }
+
+    /* Alert / Target Callout */
+    .callout {
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--amber-border);
+      background: var(--amber-soft);
+      color: #78350F;
+      font-size: 13.5px;
+    }
+
+    .callout-teal {
+      border-color: var(--teal-border);
+      background: var(--teal-soft);
+      color: #134E4A;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; background: var(--bg); font-size: 13.5px; }
+    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--navy); color: #FFFFFF; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--surface); }
+
+    /* Sub-tabs */
+    .subtabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .subtab-btn {
+      padding: 7px 14px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .subtab-btn:hover { background: var(--surface); color: var(--text); }
+    .subtab-btn.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+
+    /* Inputs & Notes */
+    .input, textarea.input, select.input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1); }
+
+    .note-box {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .note-box label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(3px);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      z-index: 140;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .top-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+        margin-left: 0;
+      }
+      .top-nav.open { display: flex; }
+      .mobile-menu-btn { display: inline-flex; }
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filter-pills { display: none; }
+      .top-header-inner, .utility-bar-inner, .content-area { padding-left: 16px; padding-right: 16px; }
+    }
+
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .btn-label-hide { display: none; }
+      .hero-banner { padding: 20px; }
+    }
+
+    @media print {
+      .top-header, .utility-bar, .btn, .subtabs { display: none !important; }
+      .page-view { display: block !important; page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <div class="top-header-inner">
+      <div class="brand" id="brandHomeBtn">
+        <div class="brand-mark">25D</div>
+        <div>
+          <div class="brand-title">25-Day Coding &amp; DSA Plan</div>
+          <div class="brand-sub">14 Dec 2026 – 7 Jan 2027</div>
+        </div>
+      </div>
+
+      <nav class="top-nav" id="topNav" aria-label="Primary Navigation">
+        <button class="top-nav-btn active" data-view="overview">Overview</button>
+        <button class="top-nav-btn" data-view="roadmap">25-Day Roadmap</button>
+        <button class="top-nav-btn" data-view="timetable">Timetable &amp; MCRT</button>
+        <button class="top-nav-btn" data-view="modules">Modules &amp; Patterns</button>
+        <button class="top-nav-btn" data-view="tracker">25-Day Tracker</button>
+      </nav>
+
+      <div class="header-right">
+        <div class="progress-pill" title="Overall completion across days & problems">
+          <span>Done</span>
+          <strong id="globalPct">0%</strong>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="utility-bar">
+      <div class="utility-bar-inner">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="globalSearch" placeholder="Search any problem, day, pattern, or topic..." autocomplete="off" />
+          <div class="search-results-dropdown" id="searchDropdown"></div>
+        </div>
+
+        <div class="filter-pills" role="group" aria-label="Filter items">
+          <button class="filter-pill active" data-filter="all">All</button>
+          <button class="filter-pill" data-filter="pending">Pending</button>
+          <button class="filter-pill" data-filter="completed">Completed</button>
+        </div>
+
+        <div class="utility-actions">
+          <button class="btn btn-teal btn-sm" id="btnNextDayJump">Go to Current Day →</button>
+          <button class="btn btn-sm" id="btnPrint"><span class="btn-label-hide">Print / PDF</span></button>
+          <button class="btn btn-sm btn-danger" id="btnResetModal"><span class="btn-label-hide">Reset</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="content-area" id="contentArea">
+    <section class="page-view active" id="view-overview"></section>
+    <section class="page-view" id="view-roadmap"></section>
+    <section class="page-view" id="view-timetable"></section>
+    <section class="page-view" id="view-modules"></section>
+    <section class="page-view" id="view-tracker"></section>
+  </main>
+
+  <div class="modal-backdrop" id="resetModal">
+    <div class="modal-box">
+      <h3 style="font-size:18px;margin-bottom:8px;color:var(--navy);">Reset All Progress?</h3>
+      <p style="font-size:13.5px;color:var(--text-2);margin-bottom:18px;">
+        This clears all completed days, problems, concepts, code-from-scratch checkboxes, timetable marks, mistake log entries, and notes in <code style="background:#F1F5F9;padding:1px 5px;border-radius:4px;">localStorage</code>.
+      </p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button class="btn" id="btnCancelReset">Cancel</button>
+        <button class="btn btn-danger" id="btnConfirmReset">Yes, Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =========================================================================
+       COMPLETE DATA FROM: Final Placement plan.pdf (Pages 1–33)
+       ========================================================================= */
+
+    const PLAN_AT_GLANCE = [
+      { days: 'Days 1–4', desc: 'Coding 101: Programming fundamentals, flow controls, arrays, matrices, patterns and strings.' },
+      { days: 'Days 5–6', desc: 'MCRT 1 & 2: Fundamentals, arrays, matrices, patterns and strings.' },
+      { days: 'Days 7–11', desc: 'Smart Coder I–II: Complexity, bit manipulation, recursion, backtracking, sorting, searching, hashing and subarrays.' },
+      { days: 'Days 12–13', desc: 'MCRT 3 & 4: Module I and Module II assessment.' },
+      { days: 'Days 14–18', desc: 'Smart Coder II–III: Strings/rolling hash, stacks, queues, linked lists, trees, heaps and Trie.' },
+      { days: 'Days 19–20', desc: 'MCRT 5 & 6: Module III assessment.' },
+      { days: 'Days 21–25', desc: 'Smart Coder IV: DP, Knapsack, Matrix DP, Graph Theory and final mock assessment.' }
+    ];
+
+    const HOW_TO_USE = [
+      'Follow the day order. Each day lists concepts, platform problems and code implementations.',
+      'Solve the Main problems first. Move to Practice and Stretch problems only after you understand the pattern.',
+      'Use every Friday and Saturday for MCRT, mistake analysis and re-solving weak questions.',
+      'Keep your own code files and a mistake log. Mark a day complete only after you can code independently.'
+    ];
+
+    const PROBLEM_LABELS = [
+      { tag: '[B] BASIC', cls: 'badge-basic', desc: 'Problem is taken from your uploaded Smart Interviews – Basic list (112 problems).' },
+      { tag: '[P] PRIMARY', cls: 'badge-primary', desc: 'Problem is taken from your uploaded Smart Interviews – Primary list (250 problems).' },
+      { tag: '[Extra]', cls: 'badge-extra', desc: 'Additional interview-style practice carried over from the earlier roadmap; not identified as part of your uploaded platform bank.' }
+    ];
+
+    const DAILY_TIMETABLE = [
+      { id: 'tt-1', time: '6:30–7:00', activity: 'Wake up and get ready.' },
+      { id: 'tt-2', time: '7:00–8:00', activity: 'Revise yesterday’s concepts.' },
+      { id: 'tt-3', time: '8:00–10:00', activity: 'Learn today’s concepts.' },
+      { id: 'tt-4', time: '10:00–10:30', activity: 'Break.' },
+      { id: 'tt-5', time: '10:30–12:30', activity: 'Implement concepts from scratch.' },
+      { id: 'tt-6', time: '12:30–1:30', activity: 'Lunch and rest.' },
+      { id: 'tt-7', time: '1:30–3:30', activity: 'Solve Basic and Primary problems.' },
+      { id: 'tt-8', time: '3:30–4:00', activity: 'Break.' },
+      { id: 'tt-9', time: '4:00–5:30', activity: 'Solve additional pattern problems.' },
+      { id: 'tt-10', time: '5:30–6:30', activity: 'Exercise and rest.' },
+      { id: 'tt-11', time: '6:30–7:30', activity: 'Re-solve mistakes without help.' },
+      { id: 'tt-12', time: '7:30–8:00', activity: 'Write notes and time/space complexity.' }
+    ];
+
+    const SMART_CODER_MODULES = [
+      {
+        id: 'mod-1',
+        title: 'Module I — Basics, Complexity, Bit Manipulation and Recursion',
+        items: [
+          'Programming basics: 32-bit vs 64-bit, decimal/binary conversion, data type ranges and operators.',
+          'Complexity analysis: Big-O, time and space, importance of constraints, recurrence relations.',
+          'Bit manipulation: bitwise operators, bit masks and applications.',
+          'Modular arithmetic and fast exponentiation.',
+          'Recursion: thinking recursively, call stack, recurrence relations and recursion complexity.',
+          'Backtracking: decision trees, choose–explore–undo, pruning, subsets, permutations and combinations.'
+        ]
+      },
+      {
+        id: 'mod-2',
+        title: 'Module II — Sorting, Searching, Hashing, Strings and Mixed Bag',
+        items: [
+          'Sorting: standard sorting algorithms, counting sort applications and inversion count.',
+          'Two pointers and Master’s Theorem.',
+          'Searching: linear/binary search, lower/upper bound, frequency and root/optimization problems.',
+          'Hashing: why hashing, techniques, collisions, collision resolution, built-in libraries, maps and sets.',
+          'Arrays: subarrays, subsets vs subsequences, sliding window, prefix sums, precomputation and index marking.',
+          'Strings: ASCII representation, rolling hash, substring matching and Rabin–Karp.',
+          'Mixed bag: arrays/matrices, sorting/searching/hashing, bit manipulation and space optimization.',
+          'Prime numbers: Sieve of Eratosthenes and segmented sieve; miscellaneous game theory and meet in the middle.'
+        ]
+      },
+      {
+        id: 'mod-3',
+        title: 'Module III — Stacks, Queues, Linked Lists, Trees, Heaps and Tries',
+        items: [
+          'Stacks/queues: array representations, multiple stacks in an array, queue using stacks, circular queue, deque and amortized analysis of dynamic arrays.',
+          'Linked lists: insert/search/delete/reverse, sorting, tortoise and hare, intersection, cycle detection and cloning.',
+          'LRU Cache: HashMap + doubly linked list; get, put and eviction.',
+          'Trees/BST: traversals, height/depth, CBT/FBT, BST insert/search/delete, views, K-distance and maximum path sum.',
+          'Priority queues: min/max heap, CBT, median of subarrays, external sort and heapify.',
+          'Trie: dictionary, prefix matching and bit manipulation with Trie.'
+        ]
+      },
+      {
+        id: 'mod-4',
+        title: 'Module IV — Dynamic Programming and Graph Theory',
+        items: [
+          'DP basics: memoization vs tabulation, Fibonacci applications and miscellaneous DP problems.',
+          'Subarrays/subsequences: maximum subarray sum, non-adjacent subsequence and longest increasing subsequence.',
+          'Knapsack: nCr, fractional and integer knapsack and applications.',
+          'Matrix DP: number of ways, submatrix sum, Matrix Chain Multiplication and optimal strategy game.',
+          'Graphs: introduction, BFS/DFS traversals and cycle detection.',
+          'Important graph algorithms: Dijkstra, topological sorting, Kruskal MST and bipartite graphs.'
+        ]
+      }
+    ];
+
+    const DAYS_25 = [
+      {
+        day: 1, dateLabel: 'MONDAY, 14 DECEMBER 2026', shortDate: '14 Dec', iso: '2026-12-14',
+        title: 'Programming Fundamentals', module: 'Coding 101 — Module 5', isMcrt: false,
+        concepts: [
+          'What is programming; compiler, interpreter, IDE and source code.',
+          'Variables, constants and data types; input and output.',
+          'Arithmetic, relational, logical and assignment operators.',
+          'Type casting and basic coding practices.'
+        ],
+        problemGroups: [
+          { label: '[B] Main', type: 'basic', items: ['Arithmetic Operators', 'Area of Rectangle', 'Triangle Validator', 'Compound Interest', 'Quadratic Equation'] },
+          { label: '[B] Practice', type: 'basic', items: ['Arithmetic Progression', 'Nth Term of GP', 'Number Distribution'] },
+          { label: '[Extra]', type: 'extra', items: ['Hello World', 'Add Two Numbers', 'Swap Two Numbers', 'Largest of Three Numbers', 'Area of Circle'] }
+        ],
+        codeYourself: ['Basic calculator', 'Swapping two numbers', 'Largest of three numbers', 'Area and interest calculations'],
+        target: 'Target: 8–10 small programs. Get comfortable writing, compiling and testing simple programs.'
+      },
+      {
+        day: 2, dateLabel: 'TUESDAY, 15 DECEMBER 2026', shortDate: '15 Dec', iso: '2026-12-15',
+        title: 'Flow Controls, Loops and Number Problems', module: 'Coding 101 — Modules 5 and 6', isMcrt: false,
+        concepts: [
+          'If, if-else, nested if-else and switch statements.',
+          'For, while and do-while loops; break, continue and nested loops.',
+          'Data type ranges, integer overflow and operator precedence.',
+          'Prime numbers, factors, GCD, LCM and digit operations.'
+        ],
+        problemGroups: [
+          { label: '[B] Main', type: 'basic', items: ['Odd and Even Sum', 'Leap Year', 'Number Reverse', 'Factorial', 'Fibonacci Number', 'Prime or Not'] },
+          { label: '[B] Practice', type: 'basic', items: ['Natural Numbers Sum', 'Digit Cubes', 'Narcissistic Number', 'Harshad Numbers', 'Number of Multiples'] },
+          { label: '[B] More', type: 'basic', items: ['Minimum Subtraction', 'A B and X', 'Min Digit', 'Fuel Tank', 'Arrange Primes'] },
+          { label: '[P] Main', type: 'primary', items: ['LCM and HCF', 'Trailing Zeros', 'Coin Game', 'Next Palindrome'] },
+          { label: '[Extra]', type: 'extra', items: ['Palindrome Number', 'Count Digits', 'Sum of Digits'] }
+        ],
+        codeYourself: ['Prime checker', 'Factorial', 'Fibonacci', 'Reverse number', 'Palindrome number', 'GCD and LCM'],
+        target: 'Target: 10–12 problems/programs. Trace loops by hand before coding.'
+      },
+      {
+        day: 3, dateLabel: 'WEDNESDAY, 16 DECEMBER 2026', shortDate: '16 Dec', iso: '2026-12-16',
+        title: 'Arrays and Matrices', module: 'Coding 101 — Module 6', isMcrt: false,
+        concepts: [
+          'Array declaration, initialization, traversal, insertion and deletion.',
+          'Searching, reversing, rotation, maximum/minimum, duplicates and unique elements.',
+          'Two-dimensional arrays; matrix traversal and operations.',
+          'Matrix addition, multiplication, transpose, row/column sums and diagonals.'
+        ],
+        problemGroups: [
+          { label: '[B] Main', type: 'basic', items: ['Max Element in Array', 'Reverse Array', 'The Missing Number', 'Find Duplicate Number in Array', 'First and Last', 'Unique Elements'] },
+          { label: '[B] Two pointers', type: 'basic', items: ['Merge Two Sorted Arrays', 'Intersection of Arrays', 'Print Array A Using B'] },
+          { label: '[B] Matrix', type: 'basic', items: ['Matrix Row Sum', 'Matrix Column Sum', 'Sum of Two Matrices', 'Transpose Matrix', 'Interchange Diagonals'] },
+          { label: '[P] Main', type: 'primary', items: ['Sum of Array Elements', 'Rotation of Matrix', 'Diagonal Traversal of Matrix', 'Product of 2 Matrices'] },
+          { label: '[P] More', type: 'primary', items: ['Spiral Traversal of Matrix', 'Spiral Pattern'] }
+        ],
+        codeYourself: ['Array reversal and rotation', 'Duplicate detection', 'Matrix addition and multiplication', 'Transpose', 'Row/column sums and diagonal traversal'],
+        target: 'Target: 8–10 problems, including matrix practice.'
+      },
+      {
+        day: 4, dateLabel: 'THURSDAY, 17 DECEMBER 2026', shortDate: '17 Dec', iso: '2026-12-17',
+        title: 'Patterns and Strings', module: 'Coding 101 — Modules 6 and 7', isMcrt: false,
+        concepts: [
+          'Nested loops for pattern printing.',
+          'ASCII values, character arrays, string traversal, comparison and concatenation.',
+          'Substrings, character frequency, palindrome and anagram.',
+          'Uppercase/lowercase conversion and duplicate characters.'
+        ],
+        problemGroups: [
+          { label: '[B] Patterns', type: 'basic', items: ['Filled Rectangle', 'Hollow Rectangle', 'Rectangle Pattern', 'Triangle Pattern', 'Floyd Pattern – 1', 'Floyd Pattern – 2', 'Half Diamond', 'Half Diamond with Numbers', 'Inverted Pyramid', 'Pyramid Pattern', 'Palindromic Pattern', 'Multiplication Table', 'Pascal’s Triangle'] },
+          { label: '[P] Patterns', type: 'primary', items: ['Print Right Angled Triangle Pattern', 'Print Hollow Diamond Pattern', 'Checkerboard Pattern'] },
+          { label: '[B] Strings Main', type: 'basic', items: ['Reverse String', 'Toggle Case', 'Odd Even Index', 'Vowels and Consonants', 'Anagram Basic', 'Compress String'] },
+          { label: '[B] Strings Practice', type: 'basic', items: ['Letter Coverage', 'Check the Square String', 'Balanced Splitting', 'Digits Sum', 'ASCII Increment', 'Strings Rotation', 'Strong Password', 'Digit String', 'Reverse the Sentence'] },
+          { label: '[P] Strings', type: 'primary', items: ['First Repeating Character – 1', 'First Repeating Character – 2', 'Longest Substring without Vowels', 'Words, Vowels and Consonants'] }
+        ],
+        codeYourself: ['Pattern generator', 'Reverse string', 'Palindrome checker', 'Anagram checker', 'Character-frequency counter'],
+        target: 'Target: 6–8 string/pattern problems. Focus on correctness, not speed.'
+      },
+      {
+        day: 5, dateLabel: 'FRIDAY, 18 DECEMBER 2026', shortDate: '18 Dec', iso: '2026-12-18',
+        title: 'MCRT 1 — Fundamentals', module: 'Assessment day', isMcrt: true,
+        afterTest: 'Test variables, data types, operators, input/output, conditions, loops, number programs and basic arrays. After the test, identify your five weakest questions and solve them again without looking at the answers.',
+        mcrtChecklist: [
+          'Complete MCRT 1 Assessment',
+          'Record every incorrect or incomplete answer in Mistake Log',
+          'Identify 5 weakest questions from Fundamentals & Basic Arrays',
+          'Re-solve all 5 weakest questions without looking at answers'
+        ]
+      },
+      {
+        day: 6, dateLabel: 'SATURDAY, 19 DECEMBER 2026', shortDate: '19 Dec', iso: '2026-12-19',
+        title: 'MCRT 2 — Arrays, Matrices and Strings', module: 'Assessment day', isMcrt: true,
+        afterTest: 'Test array traversal, searching, sorting and reversing; matrix operations; pattern printing; string manipulation and character frequency. Re-write matrix transpose, array reversal, string reversal and anagram checking.',
+        mcrtChecklist: [
+          'Complete MCRT 2 Assessment',
+          'Log all mistakes and weak patterns in Mistake Log',
+          'Re-write matrix transpose & array reversal from scratch',
+          'Re-write string reversal & anagram checking from scratch'
+        ]
+      },
+      {
+        day: 7, dateLabel: 'SUNDAY, 20 DECEMBER 2026', shortDate: '20 Dec', iso: '2026-12-20',
+        title: 'Complexity Analysis and Basic Algorithms', module: 'Smart Coder — Module I foundations', isMcrt: false,
+        concepts: [
+          '32-bit vs 64-bit and decimal/binary conversion.',
+          'Big-O, Big-Omega and Big-Theta; time and space complexity.',
+          'Best, average and worst cases; nested-loop and recursion complexity.',
+          'Importance of constraints; linear and binary search; basic sorting.'
+        ],
+        problemGroups: [
+          { label: '[B] Main', type: 'basic', items: ['Implement Linear Search', 'Implement Binary Search', 'Implement Bubble Sort', 'Implement Selection Sort', 'Implement Insertion Sort'] },
+          { label: '[B] Practice', type: 'basic', items: ['Shell Sort', 'Implement Merge Sort'] },
+          { label: '[P] Main', type: 'primary', items: ['Bubble Sort', 'Selection Sort', 'Insertion Sort'] },
+          { label: '[Extra]', type: 'extra', items: ['Binary Search', 'First and Last Position', 'Sort an Array'] }
+        ],
+        codeYourself: ['Bubble sort', 'Selection sort', 'Insertion sort', 'Merge sort', 'Linear search', 'Binary search'],
+        target: 'Target: Implement the algorithms without copying. Explain the time complexity of each.'
+      },
+      {
+        day: 8, dateLabel: 'MONDAY, 21 DECEMBER 2026', shortDate: '21 Dec', iso: '2026-12-21',
+        title: 'Bit Manipulation', module: 'Smart Coder — Module I', isMcrt: false,
+        concepts: [
+          'Binary number system and conversions.',
+          'AND, OR, XOR, NOT, left and right shifts.',
+          'Set, clear, toggle and check bits; bit masks and counting set bits.',
+          'Power of two, XOR applications, modular arithmetic and fast exponentiation.'
+        ],
+        problemGroups: [
+          { label: '[B] Main', type: 'basic', items: ['Check Bit'] },
+          { label: '[P] Main', type: 'primary', items: ['Binary Representation', 'Power of 2', 'Finding Missing Number', 'Count Set Bits', 'Flip Bits', 'Reverse Bits', 'Swap Bits'] },
+          { label: '[P] Pattern practice', type: 'primary', items: ['X 1s and Y 0s', 'X and Y set bits', 'Converting Binary Strings', 'Triple Trouble', 'Subsets of an Array'] },
+          { label: '[P] Stretch', type: 'primary', items: ['Repeated Numbers', 'XOR of Sum of Pairs', 'Sum of XOR of Pairs', 'Product of XOR of Pairs', 'Two Set Bits', 'Quadruples of XOR', 'Non-adjacent set bits'] },
+          { label: '[Extra]', type: 'extra', items: ['Single Number', 'Number of 1 Bits', 'Counting Bits', 'Reverse Bits'] }
+        ],
+        codeYourself: ['Check/set/clear/toggle a bit', 'Count set bits', 'Power-of-two check', 'XOR unique element', 'Generate subsets using bit masks'],
+        target: 'Target: Understand how every bit operation changes the binary representation.'
+      },
+      {
+        day: 9, dateLabel: 'TUESDAY, 22 DECEMBER 2026', shortDate: '22 Dec', iso: '2026-12-22',
+        title: 'Recursion and Backtracking', module: 'Smart Coder — Module I', isMcrt: false,
+        concepts: [
+          'Base condition, recursive calls, call stack and recursion tree.',
+          'Head/tail recursion, multiple calls, recursion vs iteration.',
+          'Thinking recursively and recurrence relations.',
+          'Backtracking: choose–explore–undo, decision trees and pruning.'
+        ],
+        problemGroups: [
+          { label: '[B] Revision', type: 'basic', items: ['Factorial', 'Fibonacci Number', 'Compute A power B'] },
+          { label: '[P] Main', type: 'primary', items: ['Tower of Hanoi', 'Tower of Hanoi Modified', 'Balanced Parentheses', 'N – Queens', 'Express as Power Sum'] },
+          { label: '[P] Practice', type: 'primary', items: ['Interleavings', 'Smart Square'] },
+          { label: '[P] Stretch', type: 'primary', items: ['String Partitioning', 'Arranging Bricks', 'Falling Football', 'Maze of Puzzles'] },
+          { label: '[Extra]', type: 'extra', items: ['Subsets', 'Permutations', 'Combination Sum', 'Rat in a Maze'] }
+        ],
+        codeYourself: ['Recursive factorial', 'Fibonacci', 'Power', 'GCD and array reversal', 'Tower of Hanoi', 'Subset generation', 'N-Queens'],
+        target: 'Target: Explain the base case and recursive transition before writing code.'
+      },
+      {
+        day: 10, dateLabel: 'WEDNESDAY, 23 DECEMBER 2026', shortDate: '23 Dec', iso: '2026-12-23',
+        title: 'Advanced Sorting, Searching and Hashing', module: 'Smart Coder — Module II', isMcrt: false,
+        concepts: [
+          'Merge sort, quick sort, counting sort and inversion count.',
+          'Stable vs unstable sorting; two-pointer technique.',
+          'Hash maps, hash sets and collision basics.',
+          'Lower/upper bound, binary search on answers, frequency and integer roots.'
+        ],
+        problemGroups: [
+          { label: '[B] Revision', type: 'basic', items: ['Implement Merge Sort', 'Implement Binary Search', 'First and Last'] },
+          { label: '[P] Main', type: 'primary', items: ['Sort 0s and 1s', 'Sum of Pairs', 'Pair with Difference K', 'Triplet with Sum K', 'Finding the Floor', 'Finding Frequency'] },
+          { label: '[P] Practice', type: 'primary', items: ['Count the Triangles', 'Frequency Sort', 'Smaller Elements', 'Non Divisible Subsets'] },
+          { label: '[P] Binary search', type: 'primary', items: ['Finding CubeRoot', 'Cabinets Partitioning', 'Protective Villagers', 'Product Manufacturing'] },
+          { label: '[P] Stretch', type: 'primary', items: ['Largest Concatenated Number', 'Power Game', 'Non Decreasing Subsequences', 'Optimal Sort'] },
+          { label: '[Extra]', type: 'extra', items: ['Two Sum', 'Three Sum', 'Four Sum', 'Longest Consecutive Sequence', 'Group Anagrams'] }
+        ],
+        codeYourself: ['Merge sort', 'Quick sort', 'Binary search on answer', 'Pair sum', 'Frequency counter', 'Custom sorting comparator'],
+        target: 'Target: Choose the correct approach before coding; compare brute force and optimized solutions.'
+      },
+      {
+        day: 11, dateLabel: 'THURSDAY, 24 DECEMBER 2026', shortDate: '24 Dec', iso: '2026-12-24',
+        title: 'Subarrays, Subsequences, Prefix Sum and Sliding Window', module: 'Smart Coder — Module II', isMcrt: false,
+        concepts: [
+          'Subarray vs subsequence; prefix sum, suffix sum and precomputation.',
+          'Index marking, two pointers, fixed and variable sliding windows.',
+          'Kadane’s algorithm, subarray counting and query-based problems.',
+          'Space optimization and range-sum queries.'
+        ],
+        problemGroups: [
+          { label: '[B] Main', type: 'basic', items: ['Max Altitude', 'Longest Contiguous 1’s', 'Left Sum and Right Sum', 'Is Bitonic Sequence'] },
+          { label: '[B] Practice', type: 'basic', items: ['Max Min Partition', 'Alternate Seating', 'Ternary Array', 'Three Parts'] },
+          { label: '[P] Main', type: 'primary', items: ['Maximum Contiguous Subsequence', 'Sum of all Subarrays', 'Non-Decreasing Subarrays', 'Distinct Elements in Window'] },
+          { label: '[P] Sliding window', type: 'primary', items: ['Enclosing Bottles', 'Virus Expansion', 'Number of Valid Subarrays'] },
+          { label: '[P] Prefix/query', type: 'primary', items: ['Sum with Queries', 'Max Element with Queries', 'Query Odd Sum', 'Sum of Subarrays'] },
+          { label: '[P] Stretch', type: 'primary', items: ['Rearrange Sequence – 1', 'Rearrange Sequence – 2', 'Rearrange Sequence – 3', 'Count Equal Pairs', 'Count Equal XOR Pairs', 'Divisible Subsequence', 'Subsequence Sum'] },
+          { label: '[Extra]', type: 'extra', items: ['Maximum Subarray', 'Subarray Sum Equals K', 'Longest Subarray with Sum K', 'Product of Array Except Self', 'Trapping Rain Water'] }
+        ],
+        codeYourself: ['Prefix sum', 'Kadane’s algorithm', 'Fixed-window sum', 'Variable-window length', 'Two-pointer pair sum', 'Range-sum queries'],
+        target: 'Target: Identify whether a problem is asking for a subarray, subsequence or window.'
+      },
+      {
+        day: 12, dateLabel: 'FRIDAY, 25 DECEMBER 2026', shortDate: '25 Dec', iso: '2026-12-25',
+        title: 'MCRT 3 — Module I and Sorting/Search', module: 'Assessment day', isMcrt: true,
+        afterTest: 'Test complexity analysis, binary conversion, bit manipulation, recursion, backtracking, sorting and searching.',
+        mcrtChecklist: [
+          'Complete MCRT 3 Assessment',
+          'Log all mistakes (bit masks, recursion, sorting/searching) in Mistake Log',
+          'Re-code missed Module I & Sorting/Searching questions without notes'
+        ]
+      },
+      {
+        day: 13, dateLabel: 'SATURDAY, 26 DECEMBER 2026', shortDate: '26 Dec', iso: '2026-12-26',
+        title: 'MCRT 4 — Module II', module: 'Assessment day', isMcrt: true,
+        afterTest: 'Test hashing, frequency counting, two pointers, subarrays, prefix sum, sliding window and strings. Re-implement binary search, hashing and string matching after the test.',
+        mcrtChecklist: [
+          'Complete MCRT 4 Assessment',
+          'Log all Module II mistakes in Mistake Log',
+          'Re-implement binary search, hashing & string matching from scratch'
+        ]
+      },
+      {
+        day: 14, dateLabel: 'SUNDAY, 27 DECEMBER 2026', shortDate: '27 Dec', iso: '2026-12-27',
+        title: 'Strings, Rolling Hash and Mixed-Bag Concepts', module: 'Smart Coder — Module II', isMcrt: false,
+        concepts: [
+          'ASCII representation, string hashing, prefix/suffix equality and rolling hash.',
+          'Polynomial hashing, substring matching, Rabin–Karp and KMP.',
+          'Sieve of Eratosthenes, segmented sieve and prime patterns.',
+          'Mixed-bag practice: arrays/matrices, sorting/searching/hashing, bit manipulation and space optimization.'
+        ],
+        problemGroups: [
+          { label: '[B] Main', type: 'basic', items: ['String Hashing', 'Prefix Suffix Equality', 'Longest Prefix Suffix', 'Dictionary Operations', 'HashSet Operations'] },
+          { label: '[P] Basic strings', type: 'primary', items: ['First Repeating Character – 1', 'First Repeating Character – 2', 'Check Anagrams', 'Number of Anagramic Groups', 'Longest Palindromic Substring'] },
+          { label: '[P] Pattern matching', type: 'primary', items: ['Substring Matching', 'Rabin Karp String Matching Algorithm', 'KMP String Matching Algorithm'] },
+          { label: '[P] More strings', type: 'primary', items: ['Enclosing Substring', 'Longest Substring with Max K Vowels', 'Generating String Permutations', 'Rank of String', 'Rank of String with Duplicates', 'Palindrome Queries', 'Longest Palindromic Substring Hard'] },
+          { label: '[P] Prime numbers', type: 'primary', items: ['Prime Love', 'Two Primes', 'Check isPrime', 'Large Range Primes', 'Prime Coins'] },
+          { label: '[P] Mixed bag', type: 'primary', items: ['Sum of OR of Subarrays', 'Sum of AND of Subarrays', 'Exclusion Product', 'Clockwise Rotation of Array', 'Closing Triplets', 'Stock Exchange Duration', 'Collecting Water'] }
+        ],
+        codeYourself: ['Rabin–Karp', 'KMP prefix function', 'String hashing', 'Sieve of Eratosthenes', 'Segmented sieve'],
+        target: 'Target: Know why rolling hash helps and how KMP avoids rechecking characters.'
+      },
+      {
+        day: 15, dateLabel: 'MONDAY, 28 DECEMBER 2026', shortDate: '28 Dec', iso: '2026-12-28',
+        title: 'Stacks and Queues', module: 'Smart Coder — Module III', isMcrt: false,
+        concepts: [
+          'LIFO/FIFO; array and linked-list representations.',
+          'Push, pop, peek, enqueue and dequeue.',
+          'Multiple stacks in an array, circular queue and deque.',
+          'Queue using stacks, stack using queues, monotonic stack and amortized analysis.'
+        ],
+        problemGroups: [
+          { label: '[P] Main', type: 'primary', items: ['Implement Stack', 'Implement Queue', 'Implement Deque'] },
+          { label: '[P] Stack patterns', type: 'primary', items: ['Stock Span', 'Rectangular Area Under Histogram', 'Collecting Mangoes'] },
+          { label: '[P] Queue patterns', type: 'primary', items: ['Changing Directories', 'Window Maximum', 'Killing Dragons'] },
+          { label: '[Extra]', type: 'extra', items: ['Valid Parentheses', 'Min Stack', 'Next Greater Element', 'Daily Temperatures', 'Largest Rectangle in Histogram', 'Queue Using Stacks', 'Stack Using Queues'] }
+        ],
+        codeYourself: ['Implement stack', 'Implement queue', 'Implement circular queue', 'Implement deque from scratch', 'Solve Stock Span and Window Maximum'],
+        target: 'Target: Be able to explain the difference between stack, queue and deque.'
+      },
+      {
+        day: 16, dateLabel: 'TUESDAY, 29 DECEMBER 2026', shortDate: '29 Dec', iso: '2026-12-29',
+        title: 'Linked Lists and LRU Cache', module: 'Smart Coder — Module III', isMcrt: false,
+        concepts: [
+          'Nodes and references; singly, doubly and circular linked lists.',
+          'Insert, search, delete, reverse and sort operations.',
+          'Tortoise and hare; intersection, cycle detection and cloning.',
+          'LRU Cache using HashMap and doubly linked list.'
+        ],
+        problemGroups: [
+          { label: '[B] Main', type: 'basic', items: ['List Operations'] },
+          { label: '[P] Main', type: 'primary', items: ['LRU Cache'] },
+          { label: '[Extra] Core', type: 'extra', items: ['Reverse Linked List', 'Middle of Linked List', 'Linked List Cycle', 'Remove Nth Node From End', 'Merge Two Sorted Lists'] },
+          { label: '[Extra] More', type: 'extra', items: ['Add Two Numbers', 'Intersection of Two Linked Lists', 'Copy List with Random Pointer', 'Reverse Nodes in K-Group'] }
+        ],
+        codeYourself: ['Insert at beginning/end', 'Delete', 'Search', 'Reverse', 'Find middle', 'Detect cycle', 'Merge sorted lists', 'Implement LRU cache'],
+        target: 'Target: Draw node connections before coding pointer changes.'
+      },
+      {
+        day: 17, dateLabel: 'WEDNESDAY, 30 DECEMBER 2026', shortDate: '30 Dec', iso: '2026-12-30',
+        title: 'Trees and Binary Search Trees', module: 'Smart Coder — Module III', isMcrt: false,
+        concepts: [
+          'Root, parent, child, leaf, height and depth.',
+          'Full, complete and perfect binary trees.',
+          'Recursive and iterative traversals: preorder, inorder, postorder and level order.',
+          'BST insert/search/delete; balanced BST; views, width, diameter and maximum path sum.'
+        ],
+        problemGroups: [
+          { label: '[P] Fundamentals', type: 'primary', items: ['Tree Traversals', 'Full Binary Tree', 'Complete Binary Tree', 'Height of Tree', 'Depth of Tree Nodes'] },
+          { label: '[P] Traversals', type: 'primary', items: ['Level Order of Tree', 'Zig-Zag Level Order of Tree', 'Bottom-Up Level Order of Tree', 'Zig-Zag Bottom Up Level Order of Tree'] },
+          { label: '[P] BST', type: 'primary', items: ['BST Operations', 'Check BST', 'Number of BSTs', 'Trim BST'] },
+          { label: '[P] Advanced', type: 'primary', items: ['Balanced Tree', 'Lowest Common Ancestor', 'Diameter of a Tree', 'Maximum Path Sum', 'Nodes at Distance K'] },
+          { label: '[P] Views', type: 'primary', items: ['Vertical Order Traversal', 'Diagonal Order Traversal', 'Left View of Tree', 'Right View of Tree', 'Top View of Tree'] },
+          { label: '[Extra]', type: 'extra', items: ['Maximum Depth of Binary Tree', 'Invert Binary Tree', 'Validate BST', 'Kth Smallest Element in a BST'] }
+        ],
+        codeYourself: ['Preorder, inorder, postorder, BFS level order', 'Iterative traversal', 'BST insert/search/delete', 'Height and diameter'],
+        target: 'Target: Trace each traversal by hand on a small tree.'
+      },
+      {
+        day: 18, dateLabel: 'THURSDAY, 31 DECEMBER 2026', shortDate: '31 Dec', iso: '2026-12-31',
+        title: 'Priority Queues, Heaps and Trie', module: 'Smart Coder — Module III', isMcrt: false,
+        concepts: [
+          'Min/max heap, heap representation and complete binary tree.',
+          'Insert, delete, heapify, build heap, heap sort and external sorting.',
+          'Median of subarrays and the two-heaps technique.',
+          'Trie nodes, insert/search/delete, dictionary, prefix matching and bitwise Trie.'
+        ],
+        problemGroups: [
+          { label: '[P] Heap fundamentals', type: 'primary', items: ['Implement Min Heap', 'Kth Smallest Element', 'Minimum Cost to Connect Rods'] },
+          { label: '[P] Priority queue', type: 'primary', items: ['Anytime Median', 'Convert K Value', 'Summer Challenge', 'Max Pair Sums of 2 Arrays'] },
+          { label: '[P] Trie', type: 'primary', items: ['Max Rhyming Word Length'] },
+          { label: '[P] Bitwise Trie', type: 'primary', items: ['Maximum XOR', 'Subarray Max XOR', 'Subarrays with Limited XOR'] },
+          { label: '[Extra]', type: 'extra', items: ['Kth Largest Element', 'Top K Frequent Elements', 'Find Median from Data Stream', 'Merge K Sorted Lists', 'Implement Trie'] }
+        ],
+        codeYourself: ['Min heap, max heap, heapify', 'Priority queue', 'Running median', 'Trie insert/search/prefix search', 'Maximum XOR'],
+        target: 'Target: Understand heap operations and the use of a Trie for prefix/XOR problems.'
+      },
+      {
+        day: 19, dateLabel: 'FRIDAY, 1 JANUARY 2027', shortDate: '1 Jan', iso: '2027-01-01',
+        title: 'MCRT 5 — Stacks, Queues and Linked Lists', module: 'Assessment day', isMcrt: true,
+        afterTest: 'Test stack/queue implementation, circular queue, deque, monotonic stack, linked-list insert/delete/reverse, cycle detection and LRU cache. Revisit every pointer mistake.',
+        mcrtChecklist: [
+          'Complete MCRT 5 Assessment',
+          'Log all Stack/Queue/Linked List pointer mistakes in Mistake Log',
+          'Re-code LRU Cache & pointer manipulations cleanly from scratch'
+        ]
+      },
+      {
+        day: 20, dateLabel: 'SATURDAY, 2 JANUARY 2027', shortDate: '2 Jan', iso: '2027-01-02',
+        title: 'MCRT 6 — Trees, BST and Heaps', module: 'Assessment day', isMcrt: true,
+        afterTest: 'Test recursive and iterative traversals, height/depth, BST operations, LCA, diameter, maximum path sum, min/max heap, priority queues and Trie basics.',
+        mcrtChecklist: [
+          'Complete MCRT 6 Assessment',
+          'Log all Tree/BST/Heap/Trie gaps in Mistake Log',
+          'Re-code Tree traversals, LCA & Min Heap without notes'
+        ]
+      },
+      {
+        day: 21, dateLabel: 'SUNDAY, 3 JANUARY 2027', shortDate: '3 Jan', iso: '2027-01-03',
+        title: 'Dynamic Programming Fundamentals', module: 'Smart Coder — Module IV', isMcrt: false,
+        concepts: [
+          'Overlapping subproblems and optimal substructure.',
+          'Recursion vs DP; memoization vs tabulation.',
+          'State definition, transitions, base cases and space optimization.',
+          'DP on arrays, subsequences and strings; Fibonacci applications.'
+        ],
+        problemGroups: [
+          { label: '[P] Main', type: 'primary', items: ['Compute Factorial', 'Binary Strings without Adjacent 1s', 'Arranging Dominos Easy'] },
+          { label: '[P] Subarray DP', type: 'primary', items: ['Maximum Subarray Sum', 'Maximum Circular Subarray Sum'] },
+          { label: '[P] Subsequences', type: 'primary', items: ['Maximum Non-adjacent Subsequence Sum', 'Longest Increasing Subsequence', 'Bitonic Sequence'] },
+          { label: '[P] More DP', type: 'primary', items: ['Number of Dice Rolls for Given Sum', 'Minimum Cost Dice Rolls', 'Painting Houses', 'Forbidden Skipping', 'Jobs and Machines'] },
+          { label: '[Extra]', type: 'extra', items: ['Climbing Stairs', 'Min Cost Climbing Stairs', 'House Robber', 'House Robber II'] }
+        ],
+        codeYourself: ['Fibonacci using recursion, memoization and tabulation', 'Maximum subarray sum', 'Non-adjacent maximum sum', 'LIS'],
+        target: 'Target: For main DP problems, identify the recursive state, memoize it and then write tabulation.'
+      },
+      {
+        day: 22, dateLabel: 'MONDAY, 4 JANUARY 2027', shortDate: '4 Jan', iso: '2027-01-04',
+        title: 'Knapsack and Matrix DP', module: 'Smart Coder — Module IV', isMcrt: false,
+        concepts: [
+          '0/1, fractional and integer knapsack; applications.',
+          'Subset sum, count of subsets and nCr with DP.',
+          'Matrix DP, number of ways, submatrix sum and grid paths.',
+          'Matrix Chain Multiplication, optimal strategy game and DP on intervals/strings.'
+        ],
+        problemGroups: [
+          { label: '[P] Knapsack', type: 'primary', items: ['The Knapsack Problem', 'Subset Sum', 'Count Subset Sums Equals K', 'Compute nCr'] },
+          { label: '[P] Matrix DP', type: 'primary', items: ['Path in a Matrix', 'Path in a Matrix Hard', 'Smart Matrix Path', 'Collect Apples'] },
+          { label: '[P] Submatrix', type: 'primary', items: ['Largest Submatrix Sum', 'Maximum Square Submatrix with All 1’s', 'Maximum Submatrix with All 1’s'] },
+          { label: '[P] Advanced DP', type: 'primary', items: ['Tower of Shattered Eggs', 'Optimal Invigilation', 'Longest Arithmetic Subsequence', 'Box Stacking'] },
+          { label: '[P] String/interval DP', type: 'primary', items: ['Edit Distance', 'Longest Common Subsequence', 'Longest Palindromic Subsequence', 'Palindrome Partitioning', 'Matrix Chain Multiplication', 'Boolean Parenthesization'] },
+          { label: '[P] More practice', type: 'primary', items: ['Decode Strings', 'Rope Selling', 'Wild String', 'Library Books', 'Painting Buildings', 'Arranging Dominos Hard', 'Smart Problem Solving', 'Game of Stones'] },
+          { label: '[Extra]', type: 'extra', items: ['Partition Equal Subset Sum', 'Coin Change', 'Target Sum', 'Rod Cutting'] }
+        ],
+        codeYourself: ['0/1 Knapsack', 'Subset sum', 'Count subsets', 'Grid paths', 'Matrix chain multiplication', 'Edit distance'],
+        target: 'Target: Practise defining the DP state and transition before filling the table.'
+      },
+      {
+        day: 23, dateLabel: 'TUESDAY, 5 JANUARY 2027', shortDate: '5 Jan', iso: '2027-01-05',
+        title: 'Introduction to Graph Theory and Basic Algorithms', module: 'Smart Coder — Module IV', isMcrt: false,
+        concepts: [
+          'Vertices/edges; directed/undirected; weighted/unweighted; cyclic/acyclic.',
+          'Adjacency matrix and adjacency list.',
+          'BFS, DFS and connected components.',
+          'Cycle detection, flood fill, islands and bipartite graphs.'
+        ],
+        problemGroups: [
+          { label: '[P] Graph basics', type: 'primary', items: ['Path in a Graph', 'Number of Connected Components', 'Number of Islands'] },
+          { label: '[P] Components', type: 'primary', items: ['Count Unreachable Nodes', 'Check Forest'] },
+          { label: '[P] Cycle detection', type: 'primary', items: ['Detect Cycle in Undirected Graph', 'Detect Cycle in Directed Graph'] },
+          { label: '[P] BFS applications', type: 'primary', items: ['Shortest Path [Unweighted Graph]', 'Rotting Oranges', 'Knight in a Chessboard [Unweighted]'] },
+          { label: '[P] Graph colouring', type: 'primary', items: ['Bipartite Graph'] },
+          { label: '[Extra]', type: 'extra', items: ['Flood Fill', 'Clone Graph', 'Course Schedule', 'Course Schedule II'] }
+        ],
+        codeYourself: ['Adjacency list', 'Adjacency matrix', 'BFS', 'DFS', 'Connected components', 'Cycle detection', 'Bipartite graph check'],
+        target: 'Target: Write BFS and DFS from memory using both visited arrays and queues/stacks.'
+      },
+      {
+        day: 24, dateLabel: 'WEDNESDAY, 6 JANUARY 2027', shortDate: '6 Jan', iso: '2027-01-06',
+        title: 'Important Graph Algorithms', module: 'Smart Coder — Module IV', isMcrt: false,
+        concepts: [
+          'Dijkstra’s shortest path algorithm.',
+          'Topological sorting using Kahn’s algorithm and DFS.',
+          'Minimum Spanning Tree; Prim’s and Kruskal’s algorithms.',
+          'Disjoint Set Union; union by rank/size and path compression.'
+        ],
+        problemGroups: [
+          { label: '[P] Shortest path', type: 'primary', items: ['Shortest Path [Weighted Graph]', 'Longest Path in Graph'] },
+          { label: '[P] Topological sorting', type: 'primary', items: ['Topological Sort'] },
+          { label: '[P] MST', type: 'primary', items: ['Minimum Spanning Tree'] },
+          { label: '[P] More graph practice', type: 'primary', items: ['Knight in a Chessboard [Weighted]', 'Minimum Time to Meet', 'Collecting Water 3D'] },
+          { label: '[Extra]', type: 'extra', items: ['Dijkstra', 'Network Delay Time', 'Prim’s Algorithm', 'Kruskal’s Algorithm', 'Connecting Cities with Minimum Cost'] }
+        ],
+        codeYourself: ['Dijkstra', 'Topological sort', 'DSU, union by rank, path compression', 'Prim', 'Kruskal'],
+        target: 'Target: Know when to use BFS, Dijkstra, topological sorting or MST.'
+      },
+      {
+        day: 25, dateLabel: 'THURSDAY, 7 JANUARY 2027', shortDate: '7 Jan', iso: '2027-01-07',
+        title: 'Final Revision and Full Mock Assessment', module: 'All modules — final evaluation', isMcrt: false,
+        concepts: [
+          'Do not begin a new major topic. Test independent problem-solving across all modules.',
+          'Explain your approach before coding; check edge cases and complexity.',
+          'Review the mistake log and identify topics that need follow-up practice.'
+        ],
+        problemGroups: [
+          { label: 'Fundamentals', type: 'extra', items: ['2 fundamentals/number problems', '2 array/matrix problems', '2 strings problems'] },
+          { label: 'Algorithms', type: 'extra', items: ['1 sorting/searching problem', '1 hashing problem', '1 bit manipulation problem'] },
+          { label: 'Core DSA', type: 'extra', items: ['1 recursion/backtracking problem', '1 subarray problem', '1 stack/queue or linked-list problem'] },
+          { label: 'Advanced DSA', type: 'extra', items: ['1 tree/heap problem', '2 DP problems', '2 graph problems'] },
+          { label: 'Interview round', type: 'extra', items: ['Explain approach, complexity, edge cases and trade-offs aloud'] }
+        ],
+        codeYourself: [
+          'Binary search', 'Merge sort', 'HashMap frequency counting', 'Recursion/backtracking example',
+          'Stack and queue', 'Linked-list reversal', 'Binary tree traversal', 'Heap insertion/deletion',
+          'Memoization and tabulation', 'BFS, DFS and Dijkstra (all without notes)'
+        ],
+        target: 'Target: Finish with a timed mixed-topic mock and a written list of weak areas.'
+      }
+    ];
+
+    const PATTERN_GUIDE = [
+      { pattern: 'Array traversal', desc: 'Visit each element once.', examples: 'Max Element in Array; Reverse Array.' },
+      { pattern: 'Frequency counting', desc: 'Count how often values or characters appear.', examples: 'Finding Frequency; Count Equal Pairs; character-frequency problems.' },
+      { pattern: 'Two pointers', desc: 'Use two indices moving through an array/string.', examples: 'Sum of Pairs; Pair with Difference K; Triplet with Sum K.' },
+      { pattern: 'Sliding window', desc: 'Work with a continuous range that expands/shrinks.', examples: 'Distinct Elements in Window; Window Maximum; Longest Substring patterns.' },
+      { pattern: 'Prefix sum', desc: 'Answer repeated range-sum or cumulative-sum queries.', examples: 'Sum with Queries; Left Sum and Right Sum; Sum of all Subarrays.' },
+      { pattern: 'Sorting', desc: 'Rearrange values before searching or comparing.', examples: 'Bubble Sort; Frequency Sort; Largest Concatenated Number.' },
+      { pattern: 'Binary search', desc: 'Search a sorted range or the answer space.', examples: 'Finding the Floor; Finding CubeRoot; Cabinets Partitioning.' },
+      { pattern: 'Hashing', desc: 'Need fast lookup, duplicate checks or frequency maps.', examples: 'Dictionary Operations; Number of Anagramic Groups; Count Equal Pairs.' },
+      { pattern: 'Bit manipulation', desc: 'Binary representation, masks, shifts or XOR.', examples: 'Count Set Bits; Flip Bits; Triple Trouble.' },
+      { pattern: 'Recursion', desc: 'Solve a smaller version of the same problem.', examples: 'Tower of Hanoi; Express as Power Sum.' },
+      { pattern: 'Backtracking', desc: 'Make a choice, explore, then undo it.', examples: 'N – Queens; Balanced Parentheses; Maze of Puzzles.' },
+      { pattern: 'String matching', desc: 'Find a pattern inside a larger text.', examples: 'Substring Matching; Rabin Karp; KMP.' },
+      { pattern: 'Monotonic stack', desc: 'Need next greater/smaller value, span or histogram area.', examples: 'Stock Span; Rectangular Area Under Histogram.' },
+      { pattern: 'Linked-list pointers', desc: 'Move through and reconnect nodes.', examples: 'List Operations; LRU Cache; cycle detection.' },
+      { pattern: 'Tree DFS/BFS', desc: 'Explore hierarchical nodes recursively or level by level.', examples: 'Tree Traversals; Level Order of Tree; Diameter of a Tree.' },
+      { pattern: 'Heap', desc: 'Repeatedly need the smallest, largest or running median.', examples: 'Kth Smallest Element; Anytime Median; Minimum Cost to Connect Rods.' },
+      { pattern: 'Trie', desc: 'Need prefix lookup or bitwise XOR search.', examples: 'Max Rhyming Word Length; Maximum XOR.' },
+      { pattern: '1D DP', desc: 'A state depends on earlier positions or choices.', examples: 'Maximum Non-adjacent Subsequence Sum; Longest Increasing Subsequence.' },
+      { pattern: 'Knapsack DP', desc: 'Choose items/values under a capacity or target.', examples: 'The Knapsack Problem; Subset Sum; Count Subset Sums Equals K.' },
+      { pattern: 'Matrix DP', desc: 'State depends on neighbouring cells or submatrices.', examples: 'Path in a Matrix; Maximum Square Submatrix.' },
+      { pattern: 'Graph BFS/DFS', desc: 'Explore connected vertices or components.', examples: 'Number of Islands; Number of Connected Components.' },
+      { pattern: 'Shortest path', desc: 'Find minimum distance/cost between vertices.', examples: 'Shortest Path [Weighted Graph]; Dijkstra.' },
+      { pattern: 'Topological sorting', desc: 'Order tasks with dependencies.', examples: 'Topological Sort.' },
+      { pattern: 'MST/DSU', desc: 'Connect vertices at minimum total cost.', examples: 'Minimum Spanning Tree; Kruskal; Prim.' }
+    ];
+
+    const CODE_WITHOUT_LOOKING = [
+      { cat: 'Programming basics', items: ['Input/output', 'Operators', 'Conditions', 'Loops', 'Number programs'] },
+      { cat: 'Arrays and matrices', items: ['Reverse', 'Rotate', 'Search', 'Matrix traversal', 'Transpose', 'Multiplication'] },
+      { cat: 'Strings', items: ['Reverse', 'Palindrome', 'Anagram', 'Frequency map', 'Substring operations'] },
+      { cat: 'Complexity', items: ['Analyse time/space complexity', 'Nested loops', 'Recursion complexity'] },
+      { cat: 'Sorting and searching', items: ['Bubble sort', 'Selection sort', 'Insertion sort', 'Merge sort', 'Quick sort', 'Linear search', 'Binary search'] },
+      { cat: 'Hashing', items: ['HashMap frequency', 'HashSet', 'Pair sum', 'Anagram grouping'] },
+      { cat: 'Bit manipulation', items: ['Set/clear/toggle bits', 'Count bits', 'XOR', 'Bit masks', 'Modular power'] },
+      { cat: 'Recursion/backtracking', items: ['Factorial', 'Fibonacci', 'Hanoi', 'Subsets', 'Permutations', 'N-Queens'] },
+      { cat: 'Subarrays', items: ['Prefix sums', 'Two pointers', 'Sliding window', 'Kadane’s algorithm'] },
+      { cat: 'Advanced strings', items: ['Rabin–Karp', 'KMP', 'Rolling hash'] },
+      { cat: 'Stack and queue', items: ['Stack', 'Queue', 'Circular queue', 'Deque', 'Monotonic stack'] },
+      { cat: 'Linked lists', items: ['Insert', 'Delete', 'Reverse', 'Cycle detection', 'Merge', 'LRU cache'] },
+      { cat: 'Trees and BST', items: ['Recursive/iterative traversals', 'Height', 'Diameter', 'BST operations'] },
+      { cat: 'Heaps and Trie', items: ['Heapify', 'Min/max heap', 'Priority queue', 'Trie', 'Bitwise Trie'] },
+      { cat: 'Dynamic programming', items: ['Memoization', 'Tabulation', '0/1 Knapsack', 'LIS', 'Grid DP', 'Matrix chain'] },
+      { cat: 'Graphs', items: ['BFS', 'DFS', 'Cycle detection', 'Dijkstra', 'Topo sort', 'Prim', 'Kruskal', 'DSU'] }
+    ];
+
+    const SOLVE_STEPS = [
+      { title: 'Understand', desc: 'Rewrite the problem in your own words and identify the input/output.' },
+      { title: 'Recognise', desc: 'Name the likely pattern (for example, two pointers, prefix sum or BFS).' },
+      { title: 'Plan', desc: 'Write a short approach or pseudocode before opening the editor.' },
+      { title: 'Code', desc: 'Implement independently; avoid copying the final solution.' },
+      { title: 'Test', desc: 'Include normal cases, edge cases and the largest constraints you can reason about.' },
+      { title: 'Analyse', desc: 'Write time and space complexity.' },
+      { title: 'Re-solve', desc: 'Revisit the problem the next day and again after three days.' }
+    ];
+
+    const MCRT_SCHEDULE = [
+      { dayNum: 5, date: 'FRI · DEC 18', label: 'MCRT 1', scope: 'Programming fundamentals, operators, conditions, loops, number problems and basic arrays.' },
+      { dayNum: 6, date: 'SAT · DEC 19', label: 'MCRT 2', scope: 'Arrays, matrices, patterns and strings.' },
+      { dayNum: 12, date: 'FRI · DEC 25', label: 'MCRT 3', scope: 'Module I: complexity, binary conversion, bit manipulation, recursion, backtracking, sorting and searching.' },
+      { dayNum: 13, date: 'SAT · DEC 26', label: 'MCRT 4', scope: 'Module II: hashing, frequency counting, two pointers, subarrays, prefix sum, sliding window and strings.' },
+      { dayNum: 19, date: 'FRI · JAN 1', label: 'MCRT 5', scope: 'Stacks, queues and linked lists; include LRU cache.' },
+      { dayNum: 20, date: 'SAT · JAN 2', label: 'MCRT 6', scope: 'Trees, BST, heaps, priority queues and Trie basics.' }
+    ];
+
+    const POST_MCRT_STEPS = [
+      'Record every incorrect or incomplete answer.',
+      'Write why the solution failed: concept gap, wrong pattern, implementation bug or time pressure.',
+      'Write the correct approach in your own words.',
+      'Re-code the question without notes.',
+      'Bring the three weakest questions into the next normal study day’s revision block.'
+    ];
+
+    const COMPLETION_PRIORITIES = [
+      { label: 'CORE', desc: 'Complete every Main problem and the code implementations for its pattern.' },
+      { label: 'PRACTICE', desc: 'Attempt the other Basic and Primary questions after completing the core pattern.' },
+      { label: 'STRETCH', desc: 'Try the harder problems after you can solve the core versions confidently.' },
+      { label: 'REVISION', desc: 'Re-solve failed questions after one day and again after three days.' },
+      { label: 'CONSISTENCY', desc: 'Keep one folder per topic and save a clean accepted version of each solution.' }
+    ];
+
+    const FOLDER_STRUCTURE = [
+      { folder: '01_CODING101', desc: 'Fundamentals, loops, arrays, matrices, patterns, strings.' },
+      { folder: '02_MODULE_I', desc: 'Complexity, bit manipulation, recursion, backtracking.' },
+      { folder: '03_MODULE_II', desc: 'Sorting, searching, hashing, subarrays, strings, mixed bag.' },
+      { folder: '04_MODULE_III', desc: 'Stacks, queues, linked lists, trees, heaps, Trie.' },
+      { folder: '05_MODULE_IV', desc: 'Dynamic programming and graph algorithms.' },
+      { folder: '06_MCRT', desc: 'Test solutions, wrong answers and corrected implementations.' }
+    ];
+  </script>
+
+  <script>
+    /* =========================================================================
+       INTERACTIVE ENGINE, STATE PERSISTENCE & VIEW RENDERERS
+       ========================================================================= */
+    (function () {
+      const STORAGE_KEY = 'final_25day_coding_dsa_v1';
+
+      function getDefaultDay() {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        const todayIso = `${yyyy}-${mm}-${dd}`;
+        const match = DAYS_25.find(d => d.iso === todayIso);
+        return match ? match.day : 1;
+      }
+
+      function defaultState() {
+        return {
+          activeView: 'overview',
+          selectedDay: getDefaultDay(),
+          timetableTab: 'schedule',
+          modulesTab: 'syllabus',
+          filterMode: 'all',
+          patternSearch: '',
+          checks: {},
+          dailyTimetable: {},
+          notes: {},
+          mistakes: []
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          return Object.assign(defaultState(), parsed || {});
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function esc(v) {
+        if (v === null || v === undefined) return '';
+        return String(v)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+      }
+
+      function filterHide(isDone) {
+        if (state.filterMode === 'completed' && !isDone) return 'is-hidden-filter';
+        if (state.filterMode === 'pending' && isDone) return 'is-hidden-filter';
+        return '';
+      }
+
+      /* =====================================================================
+         PROGRESS & PROBLEM ID HELPERS
+         ===================================================================== */
+      function dayCheckId(dayNum) { return `day-${dayNum}-done`; }
+      function conceptId(dayNum, idx) { return `day-${dayNum}-con-${idx}`; }
+      function probId(dayNum, gIdx, pIdx) { return `day-${dayNum}-g${gIdx}-p${pIdx}`; }
+      function codeId(dayNum, idx) { return `day-${dayNum}-code-${idx}`; }
+      function mcrtItemId(dayNum, idx) { return `day-${dayNum}-mcrt-${idx}`; }
+
+      function computeStats() {
+        let daysDone = 0;
+        let probsTotal = 0, probsDone = 0;
+        let basicTotal = 0, basicDone = 0;
+        let primaryTotal = 0, primaryDone = 0;
+        let extraTotal = 0, extraDone = 0;
+        let codeTotal = 0, codeDone = 0;
+
+        DAYS_25.forEach(d => {
+          if (state.checks[dayCheckId(d.day)]) daysDone++;
+          if (d.problemGroups) {
+            d.problemGroups.forEach((grp, gIdx) => {
+              grp.items.forEach((_, pIdx) => {
+                const done = !!state.checks[probId(d.day, gIdx, pIdx)];
+                probsTotal++;
+                if (done) probsDone++;
+                if (grp.type === 'basic') { basicTotal++; if (done) basicDone++; }
+                else if (grp.type === 'primary') { primaryTotal++; if (done) primaryDone++; }
+                else { extraTotal++; if (done) extraDone++; }
+              });
+            });
+          }
+          if (d.codeYourself) {
+            d.codeYourself.forEach((_, cIdx) => {
+              codeTotal++;
+              if (state.checks[codeId(d.day, cIdx)]) codeDone++;
+            });
+          }
+        });
+
+        let cwlTotal = 0, cwlDone = 0;
+        CODE_WITHOUT_LOOKING.forEach((cat, ci) => {
+          cat.items.forEach((_, ii) => {
+            cwlTotal++;
+            if (state.checks[`cwl-${ci}-${ii}`]) cwlDone++;
+          });
+        });
+
+        const totalUnits = DAYS_25.length + probsTotal + codeTotal;
+        const doneUnits = daysDone + probsDone + codeDone;
+        const overallPct = totalUnits ? Math.round((doneUnits / totalUnits) * 100) : 0;
+
+        return {
+          daysDone, daysTotal: DAYS_25.length,
+          probsTotal, probsDone,
+          basicTotal, basicDone,
+          primaryTotal, primaryDone,
+          extraTotal, extraDone,
+          codeTotal, codeDone,
+          cwlTotal, cwlDone,
+          overallPct
+        };
+      }
+
+      function getDayProblemStats(d) {
+        let total = 0, done = 0;
+        if (d.problemGroups) {
+          d.problemGroups.forEach((grp, gIdx) => {
+            grp.items.forEach((_, pIdx) => {
+              total++;
+              if (state.checks[probId(d.day, gIdx, pIdx)]) done++;
+            });
+          });
+        }
+        return { total, done };
+      }
+
+      function getNextIncompleteDay() {
+        return DAYS_25.find(d => !state.checks[dayCheckId(d.day)]) || DAYS_25[0];
+      }
+
+      /* =====================================================================
+         SEARCH INDEX
+         ===================================================================== */
+      function buildSearchIndex() {
+        const hits = [];
+        DAYS_25.forEach(d => {
+          hits.push({
+            title: `Day ${String(d.day).padStart(2, '0')} (${d.shortDate}): ${d.title}`,
+            sub: d.module,
+            view: 'roadmap',
+            day: d.day
+          });
+          if (d.concepts) {
+            d.concepts.forEach(c => hits.push({
+              title: c,
+              sub: `Concept • Day ${d.day} (${d.shortDate})`,
+              view: 'roadmap',
+              day: d.day
+            }));
+          }
+          if (d.problemGroups) {
+            d.problemGroups.forEach(g => {
+              g.items.forEach(p => hits.push({
+                title: p,
+                sub: `${g.label} • Day ${d.day} (${d.title})`,
+                view: 'roadmap',
+                day: d.day
+              }));
+            });
+          }
+        });
+        PATTERN_GUIDE.forEach(pg => {
+          hits.push({
+            title: `Pattern: ${pg.pattern}`,
+            sub: `${pg.desc} (${pg.examples})`,
+            view: 'modules',
+            modulesTab: 'patterns',
+            patternFilter: pg.pattern
+          });
+        });
+        return hits;
+      }
+
+      const SEARCH_INDEX = buildSearchIndex();
+
+      /* =====================================================================
+         NAVIGATION & GLOBAL HEADER SYNC
+         ===================================================================== */
+      function updateGlobalHeader() {
+        const st = computeStats();
+        document.getElementById('globalPct').textContent = st.overallPct + '%';
+        document.querySelectorAll('#topNav [data-view]').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-view') === state.activeView);
+        });
+      }
+
+      function navigateTo(view, opts) {
+        state.activeView = view;
+        if (opts && opts.day) state.selectedDay = opts.day;
+        if (opts && opts.timetableTab) state.timetableTab = opts.timetableTab;
+        if (opts && opts.modulesTab) state.modulesTab = opts.modulesTab;
+        if (opts && opts.patternFilter !== undefined) state.patternSearch = opts.patternFilter;
+        saveState();
+
+        document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+        const el = document.getElementById('view-' + view);
+        if (el) el.classList.add('active');
+
+        document.getElementById('topNav').classList.remove('open');
+        updateGlobalHeader();
+        renderActiveView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* =====================================================================
+         VIEW 1: OVERVIEW
+         ===================================================================== */
+      function renderOverview() {
+        const st = computeStats();
+        const curDay = DAYS_25.find(d => d.day === state.selectedDay) || DAYS_25[0];
+        const nextIncomplete = getNextIncompleteDay();
+        const ttDone = DAILY_TIMETABLE.filter(t => state.dailyTimetable[t.id]).length;
+
+        document.getElementById('view-overview').innerHTML = `
+          <div class="hero-banner">
+            <div style="flex:1;min-width:260px;">
+              <div class="eyebrow">PERSONAL STUDY WORKBOOK • 14 DEC 2026 – 7 JAN 2027</div>
+              <h1 class="hero-title">THE 25-DAY CODING &amp; DSA INTENSIVE STUDY PLAN</h1>
+              <p class="page-subtitle" style="margin-top:6px;">Coding 101 Modules 5–8 | Smart Coder Modules I–IV — built strictly around your Smart Interviews Basic &amp; Primary banks and 6 Friday/Saturday MCRT assessment days.</p>
+              <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn btn-teal btn-lg" id="btnStartCurDay">Open Day ${String(curDay.day).padStart(2, '0')} (${esc(curDay.shortDate)}) →</button>
+                <button class="btn" data-go-view="timetable">Daily Timetable &amp; MCRT</button>
+                <button class="btn" data-go-view="modules">Modules &amp; 24 Patterns</button>
+              </div>
+            </div>
+            <div class="card" style="min-width:230px;padding:16px 18px;">
+              <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--text-muted);letter-spacing:.05em;">Overall Plan Completion</div>
+              <div style="font-size:32px;font-weight:800;color:var(--navy);line-height:1.15;margin:4px 0;">${st.overallPct}%</div>
+              <div class="progress-track" style="margin-bottom:8px;"><div class="progress-fill" style="width:${st.overallPct}%;"></div></div>
+              <div style="font-size:12px;color:var(--text-2);">${st.daysDone}/25 days • ${st.probsDone}/${st.probsTotal} problems</div>
+            </div>
+          </div>
+
+          <div class="grid grid-4" style="margin-bottom:20px;">
+            <div class="card" style="padding:15px;">
+              <div class="eyebrow" style="margin-bottom:2px;">Study Window</div>
+              <div style="font-size:16px;font-weight:800;color:var(--navy);">14 Dec – 7 Jan</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${st.daysDone} / 25 days completed</div>
+            </div>
+            <div class="card" style="padding:15px;">
+              <div class="eyebrow" style="margin-bottom:2px;">[B] Basic &amp; [P] Primary</div>
+              <div style="font-size:16px;font-weight:800;color:var(--navy);">${st.basicDone}/${st.basicTotal} [B] • ${st.primaryDone}/${st.primaryTotal} [P]</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${st.extraDone}/${st.extraTotal} [Extra] solved</div>
+            </div>
+            <div class="card" style="padding:15px;">
+              <div class="eyebrow" style="margin-bottom:2px;">Code From Scratch</div>
+              <div style="font-size:16px;font-weight:800;color:var(--navy);">${st.codeDone} / ${st.codeTotal}</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${st.cwlDone}/${st.cwlTotal} checklist items</div>
+            </div>
+            <div class="card" style="padding:15px;">
+              <div class="eyebrow" style="margin-bottom:2px;">MCRT &amp; Today's Slots</div>
+              <div style="font-size:16px;font-weight:800;color:var(--navy);">6 Assessment Days</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Timetable today: ${ttDone}/${DAILY_TIMETABLE.length} slots</div>
+            </div>
+          </div>
+
+          <div class="grid grid-2" style="margin-bottom:20px;">
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <span class="eyebrow" style="margin:0;">Next Incomplete Day</span>
+                <span class="badge ${nextIncomplete.isMcrt ? 'badge-mcrt' : 'badge-primary'}">Day ${String(nextIncomplete.day).padStart(2, '0')} • ${esc(nextIncomplete.shortDate)}</span>
+              </div>
+              <h3 style="font-size:18px;color:var(--navy);margin-bottom:6px;">${esc(nextIncomplete.title)}</h3>
+              <p style="font-size:13px;color:var(--text-2);margin-bottom:12px;">${esc(nextIncomplete.module)} — ${nextIncomplete.isMcrt ? esc(nextIncomplete.afterTest) : esc(nextIncomplete.target)}</p>
+              <button class="btn btn-sm btn-primary" data-jump-day="${nextIncomplete.day}">Start Day ${String(nextIncomplete.day).padStart(2, '0')} →</button>
+            </div>
+
+            <div class="card">
+              <div class="eyebrow">How to Use This Workbook</div>
+              <ul style="padding-left:18px;font-size:13.5px;color:var(--text-2);display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+                ${HOW_TO_USE.map(r => `<li>${esc(r)}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <div class="grid grid-2" style="margin-bottom:20px;">
+            <div class="card">
+              <h3 style="font-size:16px;color:var(--navy);margin-bottom:10px;">25-Day Structure at a Glance</h3>
+              <div class="table-wrap">
+                <table>
+                  <tbody>
+                    ${PLAN_AT_GLANCE.map(row => `
+                      <tr>
+                        <td style="width:105px;font-weight:700;color:var(--amber);background:var(--amber-soft);">${esc(row.days)}</td>
+                        <td style="color:var(--text-2);">${esc(row.desc)}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div class="card">
+                <h3 style="font-size:16px;color:var(--navy);margin-bottom:10px;">Problem Labels</h3>
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  ${PROBLEM_LABELS.map(l => `
+                    <div style="display:flex;align-items:flex-start;gap:10px;">
+                      <span class="badge ${l.cls}" style="min-width:86px;justify-content:center;">${esc(l.tag)}</span>
+                      <span style="font-size:13px;color:var(--text-2);">${esc(l.desc)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="card">
+                <h3 style="font-size:16px;color:var(--navy);margin-bottom:10px;">Completion Priorities</h3>
+                <div style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--text-2);">
+                  ${COMPLETION_PRIORITIES.map(p => `<div><strong style="color:var(--navy);">${esc(p.label)}:</strong> ${esc(p.desc)}</div>`).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="card">
+              <h3 style="font-size:16px;color:var(--navy);margin-bottom:10px;">Suggested Folder Structure for Your Code</h3>
+              <div class="table-wrap">
+                <table>
+                  <tbody>
+                    ${FOLDER_STRUCTURE.map(f => `
+                      <tr>
+                        <td style="width:140px;font-family:var(--font-mono);font-size:12.5px;font-weight:700;color:var(--navy);background:var(--surface);">${esc(f.folder)}</td>
+                        <td style="color:var(--text-2);font-size:13px;">${esc(f.desc)}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="callout">
+                <strong>REALISTIC EXPECTATION:</strong> Your uploaded banks contain 362 platform problems in total (112 Basic + 250 Primary), plus additional interview practice. This 25-day schedule selects representative questions by pattern and covers the listed syllabus areas. It does not guarantee that all 362 platform questions can be mastered independently in 25 days, especially with six MCRT days.
+              </div>
+              <div class="callout callout-teal">
+                <strong>FINAL RULE:</strong> Understand → Identify the pattern → Plan → Code independently → Test edge cases → Analyse complexity → Re-solve later.
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* =====================================================================
+         VIEW 2: 25-DAY INTERACTIVE ROADMAP
+         ===================================================================== */
+      function renderRoadmap() {
+        const idx = Math.max(0, DAYS_25.findIndex(d => d.day === state.selectedDay));
+        const d = DAYS_25[idx];
+        const prevDay = idx > 0 ? DAYS_25[idx - 1] : null;
+        const nextDay = idx + 1 < DAYS_25.length ? DAYS_25[idx + 1] : null;
+        const isDayDone = !!state.checks[dayCheckId(d.day)];
+        const st = computeStats();
+        const pStat = getDayProblemStats(d);
+
+        let bodyHtml = '';
+        if (d.isMcrt) {
+          bodyHtml = `
+            <div class="callout" style="margin-bottom:16px;font-weight:700;letter-spacing:.03em;">
+              MCRT ASSESSMENT DAY — Reserved for testing and correction. Avoid starting large new topics today.
+            </div>
+            <div class="card-soft" style="margin-bottom:16px;">
+              <h4 style="font-size:14.5px;color:var(--navy);margin-bottom:6px;">After the Test</h4>
+              <p style="font-size:13.5px;color:var(--text-2);">${esc(d.afterTest)}</p>
+            </div>
+            <div style="margin-bottom:16px;">
+              <h4 style="font-size:14.5px;color:var(--navy);margin-bottom:8px;">Assessment Checklist</h4>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                ${d.mcrtChecklist.map((item, i) => {
+                  const id = mcrtItemId(d.day, i);
+                  const chk = !!state.checks[id];
+                  return `
+                    <label class="chk-wrap card-soft" style="padding:10px 12px;">
+                      <input type="checkbox" class="chk-input" data-chk-id="${id}" ${chk ? 'checked' : ''} />
+                      <span style="font-size:13.5px;${chk ? 'text-decoration:line-through;color:var(--green);' : ''}">${esc(item)}</span>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+            <div style="margin-bottom:10px;">
+              <button class="btn btn-sm btn-teal" id="btnOpenMistakeLog">Open MCRT Mistake Log →</button>
+            </div>
+          `;
+        } else {
+          bodyHtml = `
+            <div style="margin-bottom:18px;">
+              <h4 style="font-size:15px;color:var(--navy);margin-bottom:8px;">1. Learn These Concepts</h4>
+              <div class="grid grid-2" style="gap:8px;">
+                ${d.concepts.map((c, i) => {
+                  const cid = conceptId(d.day, i);
+                  const chk = !!state.checks[cid];
+                  return `
+                    <label class="chk-wrap card-soft" style="padding:10px 12px;">
+                      <input type="checkbox" class="chk-input" data-chk-id="${cid}" ${chk ? 'checked' : ''} />
+                      <span style="font-size:13.3px;${chk ? 'text-decoration:line-through;color:var(--green);' : 'color:var(--text);'}">${esc(c)}</span>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div style="margin-bottom:18px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+                <h4 style="font-size:15px;color:var(--navy);">2. Problems to Solve (${pStat.done}/${pStat.total} done)</h4>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <span class="badge badge-basic">[B] Basic</span>
+                  <span class="badge badge-primary">[P] Primary</span>
+                  <span class="badge badge-extra">[Extra]</span>
+                </div>
+              </div>
+              ${d.problemGroups.map((grp, gIdx) => {
+                const badgeCls = grp.type === 'basic' ? 'badge-basic' : grp.type === 'primary' ? 'badge-primary' : 'badge-extra';
+                const gDone = grp.items.filter((_, pIdx) => state.checks[probId(d.day, gIdx, pIdx)]).length;
+                return `
+                  <div class="prob-group">
+                    <div class="prob-group-head">
+                      <div style="display:flex;align-items:center;gap:8px;">
+                        <span class="badge ${badgeCls}">${esc(grp.label)}</span>
+                        <span style="font-size:12px;color:var(--text-muted);">${gDone}/${grp.items.length} solved</span>
+                      </div>
+                      <button class="btn btn-sm" data-toggle-group="${d.day}:${gIdx}">Toggle All</button>
+                    </div>
+                    <div class="prob-list">
+                      ${grp.items.map((pname, pIdx) => {
+                        const pid = probId(d.day, gIdx, pIdx);
+                        const pdone = !!state.checks[pid];
+                        return `
+                          <label class="prob-item ${pdone ? 'done' : ''} ${filterHide(pdone)}">
+                            <input type="checkbox" class="chk-input" data-chk-id="${pid}" ${pdone ? 'checked' : ''} />
+                            <span>${esc(pname)}</span>
+                          </label>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div style="margin-bottom:16px;">
+              <h4 style="font-size:15px;color:var(--navy);margin-bottom:8px;">3. Code These Yourself (Without Copying)</h4>
+              <div class="grid grid-2" style="gap:8px;">
+                ${d.codeYourself.map((item, cIdx) => {
+                  const cid = codeId(d.day, cIdx);
+                  const chk = !!state.checks[cid];
+                  return `
+                    <label class="chk-wrap card-soft ${filterHide(chk)}" style="padding:9px 12px;">
+                      <input type="checkbox" class="chk-input" data-chk-id="${cid}" ${chk ? 'checked' : ''} />
+                      <span style="font-size:13.3px;${chk ? 'text-decoration:line-through;color:var(--green);' : 'color:var(--text);'}">${esc(item)}</span>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="callout">
+              <strong>DAILY TARGET:</strong> ${esc(d.target)}
+            </div>
+          `;
+        }
+
+        document.getElementById('view-roadmap').innerHTML = `
+          <div class="section-header">
+            <div>
+              <div class="eyebrow">25-DAY STEP-BY-STEP STUDY PLAN • 14 DEC 2026 – 7 JAN 2027</div>
+              <h2 class="page-title">25-Day Coding &amp; DSA Roadmap</h2>
+              <p class="page-subtitle">${st.daysDone} of 25 days completed. Solve Main problems first, trace by hand, and mark a day complete only after coding independently.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              ${prevDay ? `<button class="btn btn-sm" data-select-day="${prevDay.day}">← Day ${String(prevDay.day).padStart(2, '0')}</button>` : ''}
+              ${nextDay ? `<button class="btn btn-sm btn-primary" data-select-day="${nextDay.day}">Day ${String(nextDay.day).padStart(2, '0')} →</button>` : ''}
+            </div>
+          </div>
+
+          <div class="card" style="padding:14px 16px;margin-bottom:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+              <strong style="font-size:13px;color:var(--navy);">Days 01 – 25 Stepper (Amber = Fri/Sat MCRT Assessment Day)</strong>
+              <span style="font-size:12px;color:var(--text-muted);">${st.daysDone}/25 days done</span>
+            </div>
+            <div class="day-stepper" style="margin-bottom:0;">
+              ${DAYS_25.map(item => {
+                const done = !!state.checks[dayCheckId(item.day)];
+                const sel = item.day === d.day;
+                return `
+                  <button class="day-chip ${sel ? 'selected' : ''} ${done ? 'completed' : ''} ${item.isMcrt ? 'is-mcrt' : ''} ${filterHide(done)}" data-select-day="${item.day}">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;">
+                      <strong style="font-size:12px;color:${sel ? 'var(--navy)' : 'var(--text)'};">D${String(item.day).padStart(2, '0')} • ${esc(item.shortDate)}</strong>
+                      <span style="font-size:11px;font-weight:700;color:${done ? 'var(--green)' : item.isMcrt ? 'var(--amber)' : 'var(--text-muted)'};">${done ? '✓' : item.isMcrt ? 'MCRT' : ''}</span>
+                    </div>
+                    <div style="font-size:11px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(item.title)}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="card" id="activeDayCard" style="border-top:4px solid ${d.isMcrt ? 'var(--amber)' : 'var(--teal)'};">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:16px;">
+              <div>
+                <div class="eyebrow" style="color:${d.isMcrt ? 'var(--amber)' : 'var(--teal)'};">DAY ${String(d.day).padStart(2, '0')} | ${esc(d.dateLabel)}</div>
+                <h3 style="font-size:22px;color:var(--navy);">${esc(d.title)}</h3>
+                <div style="font-size:13px;color:var(--text-2);margin-top:2px;">${esc(d.module)}</div>
+              </div>
+              <label class="chk-wrap card-soft" style="padding:8px 14px;">
+                <input type="checkbox" class="chk-input" data-chk-id="${dayCheckId(d.day)}" ${isDayDone ? 'checked' : ''} />
+                <span style="font-weight:700;font-size:13.5px;color:${isDayDone ? 'var(--green)' : 'var(--navy)'};">${isDayDone ? 'Day Completed ✓' : 'Mark Day ' + String(d.day).padStart(2, '0') + ' Complete'}</span>
+              </label>
+            </div>
+
+            ${bodyHtml}
+
+            <div class="note-box">
+              <label for="dayNoteInput">
+                <span>Day ${String(d.day).padStart(2, '0')} Notes &amp; Complexity Log</span>
+                <span style="color:var(--green);">Auto-saved</span>
+              </label>
+              <textarea id="dayNoteInput" class="input" rows="3" data-note-id="day-note-${d.day}" placeholder="Write approach notes, edge cases, time/space complexity, or mistakes to re-solve...">${esc(state.notes['day-note-' + d.day] || '')}</textarea>
+            </div>
+
+            <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              ${prevDay ? `<button class="btn" data-select-day="${prevDay.day}">← Previous: Day ${String(prevDay.day).padStart(2, '0')} (${esc(prevDay.shortDate)})</button>` : '<span></span>'}
+              ${nextDay ? `<button class="btn btn-teal" id="btnCompleteAndNext" data-cur="${d.day}" data-next="${nextDay.day}">Mark Day ${String(d.day).padStart(2, '0')} Complete &amp; Proceed to Day ${String(nextDay.day).padStart(2, '0')} →</button>` : `<span class="badge badge-done" style="padding:6px 12px;font-size:12.5px;">Final Day (Day 25) Reached</span>`}
+            </div>
+          </div>
+        `;
+      }
+
+      /* =====================================================================
+         VIEW 3: DAILY TIMETABLE & MCRT SYSTEM + MISTAKE LOG
+         ===================================================================== */
+      function renderTimetableAndMcrt() {
+        const isSched = state.timetableTab !== 'mcrt';
+        const ttDone = DAILY_TIMETABLE.filter(t => state.dailyTimetable[t.id]).length;
+
+        const scheduleHtml = `
+          <div class="card" style="margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <div>
+              <strong style="font-size:16px;color:var(--navy);">Normal Study-Day Timetable (${ttDone} / ${DAILY_TIMETABLE.length} done today)</strong>
+              <div style="font-size:13px;color:var(--text-2);">6:30 AM – 8:00 PM structured routine for non-MCRT days.</div>
+            </div>
+            <button class="btn btn-sm" id="btnClearTimetable">Clear Today's Marks</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:65px;">Done</th>
+                  <th style="width:140px;">Time</th>
+                  <th>Activity</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${DAILY_TIMETABLE.map(row => {
+                  const chk = !!state.dailyTimetable[row.id];
+                  return `
+                    <tr style="${chk ? 'background:var(--green-soft);' : ''}">
+                      <td><input type="checkbox" class="chk-input" data-tt-id="${row.id}" ${chk ? 'checked' : ''} /></td>
+                      <td style="font-family:var(--font-mono);font-weight:700;color:var(--navy);">${esc(row.time)}</td>
+                      <td style="${chk ? 'text-decoration:line-through;color:var(--green);' : 'color:var(--text);'}">${esc(row.activity)}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+
+        const mcrtHtml = `
+          <div class="card" style="margin-bottom:18px;">
+            <h3 style="font-size:17px;color:var(--navy);margin-bottom:6px;">Friday and Saturday Assessment Routine</h3>
+            <p style="font-size:13.5px;color:var(--text-2);margin-bottom:12px;">MCRT days are reserved for testing and correction. Avoid starting large new topics on these days.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:130px;">Date</th>
+                    <th style="width:95px;">Test</th>
+                    <th>Coverage</th>
+                    <th style="width:110px;">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${MCRT_SCHEDULE.map(m => {
+                    const done = !!state.checks[dayCheckId(m.dayNum)];
+                    return `
+                      <tr style="cursor:pointer;" data-jump-day="${m.dayNum}">
+                        <td style="font-weight:700;color:var(--amber);background:var(--amber-soft);">${esc(m.date)}</td>
+                        <td style="font-weight:700;color:var(--navy);">${esc(m.label)}</td>
+                        <td style="color:var(--text-2);">${esc(m.scope)}</td>
+                        <td>${done ? '<span class="badge badge-done">✓ Done</span>' : '<span class="badge badge-muted">Open Day →</span>'}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:18px;">
+            <h3 style="font-size:16px;color:var(--navy);margin-bottom:8px;">What to Do After Every MCRT</h3>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              ${POST_MCRT_STEPS.map((step, i) => {
+                const id = `post-mcrt-${i}`;
+                const chk = !!state.checks[id];
+                return `
+                  <label class="chk-wrap">
+                    <input type="checkbox" class="chk-input" data-chk-id="${id}" ${chk ? 'checked' : ''} />
+                    <span style="font-size:13.5px;${chk ? 'text-decoration:line-through;color:var(--green);' : 'color:var(--text-2);'}">${esc(step)}</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:17px;color:var(--navy);margin-bottom:4px;">Interactive Mistake Log</h3>
+            <p style="font-size:13px;color:var(--text-2);margin-bottom:14px;">Log every incorrect or incomplete question and re-solve after 1 day and again after 3 days.</p>
+
+            <form id="mistakeForm" class="grid grid-4" style="gap:10px;margin-bottom:16px;align-items:end;">
+              <div>
+                <label style="font-size:11.5px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:4px;">Date / MCRT</label>
+                <input type="text" id="mDate" class="input" placeholder="e.g., 18 Dec / MCRT 1" required />
+              </div>
+              <div>
+                <label style="font-size:11.5px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:4px;">Problem Name</label>
+                <input type="text" id="mProb" class="input" placeholder="e.g., Spiral Traversal" required />
+              </div>
+              <div>
+                <label style="font-size:11.5px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:4px;">Why I Got It Wrong</label>
+                <select id="mReason" class="input">
+                  <option value="Concept gap">Concept gap</option>
+                  <option value="Wrong pattern">Wrong pattern</option>
+                  <option value="Implementation bug">Implementation bug</option>
+                  <option value="Time pressure">Time pressure</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:11.5px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:4px;">Correct Approach / Action</label>
+                <div style="display:flex;gap:6px;">
+                  <input type="text" id="mAction" class="input" placeholder="e.g., Track 4 boundaries" required />
+                  <button type="submit" class="btn btn-teal">Add</button>
+                </div>
+              </div>
+            </form>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Problem</th>
+                    <th>Why Wrong</th>
+                    <th>Correct Approach / Next Action</th>
+                    <th style="width:90px;">+1d</th>
+                    <th style="width:90px;">+3d</th>
+                    <th style="width:70px;"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${state.mistakes.length ? state.mistakes.map((row, idx) => `
+                    <tr>
+                      <td style="font-weight:600;">${esc(row.date)}</td>
+                      <td style="font-weight:700;color:var(--navy);">${esc(row.prob)}</td>
+                      <td><span class="badge badge-mcrt">${esc(row.reason)}</span></td>
+                      <td style="color:var(--text-2);">${esc(row.action)}</td>
+                      <td><label class="chk-wrap"><input type="checkbox" class="chk-input" data-mistake-chk="${idx}:r1" ${row.r1 ? 'checked' : ''} /><span style="font-size:12px;">1d</span></label></td>
+                      <td><label class="chk-wrap"><input type="checkbox" class="chk-input" data-mistake-chk="${idx}:r3" ${row.r3 ? 'checked' : ''} /><span style="font-size:12px;">3d</span></label></td>
+                      <td><button class="btn btn-sm btn-danger" data-del-mistake="${idx}">Del</button></td>
+                    </tr>
+                  `).join('') : `
+                    <tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:20px;">No mistakes logged yet. Add any missed question here to track 1-day and 3-day re-solves.</td></tr>
+                  `}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('view-timetable').innerHTML = `
+          <div class="section-header">
+            <div>
+              <div class="eyebrow">EXECUTION RHYTHM &amp; ASSESSMENTS</div>
+              <h2 class="page-title">Daily Timetable &amp; MCRT System</h2>
+              <p class="page-subtitle">Follow the 6:30–8:00 routine on study days, and reserve Friday/Saturday for MCRT testing and your Mistake Log.</p>
+            </div>
+          </div>
+
+          <div class="subtabs">
+            <button class="subtab-btn ${isSched ? 'active' : ''}" data-tt-tab="schedule">Normal Study-Day Timetable (12 Slots)</button>
+            <button class="subtab-btn ${!isSched ? 'active' : ''}" data-tt-tab="mcrt">MCRT Routine &amp; Mistake Log (${state.mistakes.length})</button>
+          </div>
+
+          ${isSched ? scheduleHtml : mcrtHtml}
+        `;
+      }
+
+      /* =====================================================================
+         VIEW 4: MODULES, PATTERN GUIDE & IMPLEMENTATION CHECKLIST
+         ===================================================================== */
+      function renderModules() {
+        const tab = state.modulesTab || 'syllabus';
+        const st = computeStats();
+
+        let body = '';
+        if (tab === 'syllabus') {
+          body = `
+            <div class="grid grid-2">
+              ${SMART_CODER_MODULES.map(mod => {
+                const done = mod.items.filter((_, i) => state.checks[`${mod.id}-${i}`]).length;
+                return `
+                  <div class="card">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;">
+                      <h3 style="font-size:16px;color:var(--navy);">${esc(mod.title)}</h3>
+                      <span class="badge badge-primary">${done}/${mod.items.length}</span>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:8px;">
+                      ${mod.items.map((it, i) => {
+                        const id = `${mod.id}-${i}`;
+                        const chk = !!state.checks[id];
+                        return `
+                          <label class="chk-wrap ${filterHide(chk)}">
+                            <input type="checkbox" class="chk-input" data-chk-id="${id}" ${chk ? 'checked' : ''} />
+                            <span style="font-size:13.3px;${chk ? 'text-decoration:line-through;color:var(--green);' : 'color:var(--text-2);'}">${esc(it)}</span>
+                          </label>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else if (tab === 'patterns') {
+          const q = (state.patternSearch || '').trim().toLowerCase();
+          const filtered = PATTERN_GUIDE.filter(p =>
+            !q || p.pattern.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.examples.toLowerCase().includes(q)
+          );
+          body = `
+            <div class="card" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+              <div style="flex:1;min-width:220px;">
+                <strong style="font-size:14.5px;color:var(--navy);">Recognise the Pattern Behind the Problem (24 Core Patterns)</strong>
+                <div style="font-size:12.5px;color:var(--text-2);">Identify the input structure and repeated operation, then pick the matching pattern.</div>
+              </div>
+              <input type="text" id="patternFilterInput" class="input" style="max-width:280px;" placeholder="Filter patterns (e.g. DP, window, Trie)..." value="${esc(state.patternSearch || '')}" />
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:190px;">Pattern</th>
+                    <th>When to Use &amp; Examples</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${filtered.map(p => `
+                    <tr>
+                      <td style="font-weight:700;color:var(--amber);background:var(--amber-soft);">${esc(p.pattern)}</td>
+                      <td>
+                        <div style="font-weight:600;color:var(--text);">${esc(p.desc)}</div>
+                        <div style="font-size:12.5px;color:var(--text-2);margin-top:2px;">Examples: ${esc(p.examples)}</div>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        } else {
+          body = `
+            <div class="card" style="margin-bottom:16px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+                <h3 style="font-size:17px;color:var(--navy);">Code These Without Looking at Solutions (${st.cwlDone}/${st.cwlTotal})</h3>
+                <span class="badge badge-done">${Math.round((st.cwlDone / st.cwlTotal) * 100)}% Independent</span>
+              </div>
+              <div class="grid grid-2" style="gap:12px;">
+                ${CODE_WITHOUT_LOOKING.map((grp, ci) => `
+                  <div class="card-soft">
+                    <div style="font-weight:700;font-size:13.5px;color:var(--amber);margin-bottom:8px;">${esc(grp.cat)}</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                      ${grp.items.map((item, ii) => {
+                        const cid = `cwl-${ci}-${ii}`;
+                        const chk = !!state.checks[cid];
+                        return `
+                          <label class="prob-item ${chk ? 'done' : ''} ${filterHide(chk)}">
+                            <input type="checkbox" class="chk-input" data-chk-id="${cid}" ${chk ? 'checked' : ''} />
+                            <span>${esc(item)}</span>
+                          </label>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="card" style="margin-bottom:14px;">
+              <h3 style="font-size:16px;color:var(--navy);margin-bottom:10px;">How to Solve Each Problem (7-Step Method)</h3>
+              <div class="grid grid-2" style="gap:10px;">
+                ${SOLVE_STEPS.map((s, idx) => `
+                  <div class="card-soft">
+                    <strong style="color:var(--navy);font-size:13.5px;">${idx + 1}. ${esc(s.title)}:</strong>
+                    <span style="font-size:13px;color:var(--text-2);">${esc(s.desc)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="callout callout-teal">
+              <strong>THE RULE:</strong> A problem is complete only when you can explain the pattern, write the code independently, test edge cases and analyse complexity.
+            </div>
+          `;
+        }
+
+        document.getElementById('view-modules').innerHTML = `
+          <div class="section-header">
+            <div>
+              <div class="eyebrow">SYLLABUS, PATTERNS &amp; IMPLEMENTATION MASTERY</div>
+              <h2 class="page-title">Modules &amp; Pattern Recognition</h2>
+              <p class="page-subtitle">Smart Coder Modules I–IV syllabus checklist, 24-pattern quick lookup, and independent coding checklist.</p>
+            </div>
+          </div>
+
+          <div class="subtabs">
+            <button class="subtab-btn ${tab === 'syllabus' ? 'active' : ''}" data-mod-tab="syllabus">Smart Coder Modules I–IV</button>
+            <button class="subtab-btn ${tab === 'patterns' ? 'active' : ''}" data-mod-tab="patterns">Pattern Recognition Guide (24)</button>
+            <button class="subtab-btn ${tab === 'cwl' ? 'active' : ''}" data-mod-tab="cwl">Code Without Looking (${st.cwlDone}/${st.cwlTotal})</button>
+          </div>
+
+          ${body}
+        `;
+      }
+
+      /* =====================================================================
+         VIEW 5: 25-DAY MASTER COMPLETION TRACKER
+         ===================================================================== */
+      function renderTracker() {
+        const st = computeStats();
+        document.getElementById('view-tracker').innerHTML = `
+          <div class="section-header">
+            <div>
+              <div class="eyebrow">MASTER COMPLETION TABLE • 14 DEC 2026 – 7 JAN 2027</div>
+              <h2 class="page-title">25-Day Completion Tracker</h2>
+              <p class="page-subtitle">Tick a day only when you have completed the learning, attempted the scheduled problems and done the code practice. For MCRT days, tick after reviewing your mistakes.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-3" style="margin-bottom:18px;">
+            <div class="card" style="padding:14px 16px;">
+              <div class="eyebrow">Days Completed</div>
+              <div style="font-size:22px;font-weight:800;color:var(--navy);">${st.daysDone} / 25</div>
+            </div>
+            <div class="card" style="padding:14px 16px;">
+              <div class="eyebrow">Platform &amp; Extra Problems</div>
+              <div style="font-size:22px;font-weight:800;color:var(--navy);">${st.probsDone} / ${st.probsTotal}</div>
+            </div>
+            <div class="card" style="padding:14px 16px;">
+              <div class="eyebrow">Code Implementations</div>
+              <div style="font-size:22px;font-weight:800;color:var(--navy);">${st.codeDone} / ${st.codeTotal}</div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:70px;">Day</th>
+                  <th style="width:95px;">Date</th>
+                  <th>Focus</th>
+                  <th style="width:125px;">Problems</th>
+                  <th style="width:85px;">Done</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${DAYS_25.map(d => {
+                  const done = !!state.checks[dayCheckId(d.day)];
+                  const ps = getDayProblemStats(d);
+                  return `
+                    <tr class="${filterHide(done)}" style="${done ? 'background:var(--green-soft);' : ''}">
+                      <td style="font-weight:800;color:var(--navy);">${String(d.day).padStart(2, '0')}</td>
+                      <td style="font-weight:600;color:var(--text-2);">${esc(d.shortDate)}</td>
+                      <td>
+                        <button style="border:none;background:none;padding:0;font:inherit;font-weight:600;color:var(--navy);cursor:pointer;text-align:left;" data-jump-day="${d.day}">
+                          ${esc(d.title)} ${d.isMcrt ? '<span class="badge badge-mcrt" style="margin-left:6px;">MCRT</span>' : ''}
+                        </button>
+                      </td>
+                      <td style="font-size:12.5px;color:var(--text-2);">${d.isMcrt ? 'Assessment + Review' : `${ps.done} / ${ps.total}`}</td>
+                      <td>
+                        <input type="checkbox" class="chk-input" data-chk-id="${dayCheckId(d.day)}" ${done ? 'checked' : ''} />
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      const VIEW_RENDERERS = {
+        overview: renderOverview,
+        roadmap: renderRoadmap,
+        timetable: renderTimetableAndMcrt,
+        modules: renderModules,
+        tracker: renderTracker
+      };
+
+      function renderActiveView() {
+        const fn = VIEW_RENDERERS[state.activeView] || renderOverview;
+        fn();
+        updateGlobalHeader();
+      }
+
+      /* =====================================================================
+         EVENT BINDINGS
+         ===================================================================== */
+      document.getElementById('brandHomeBtn').addEventListener('click', () => navigateTo('overview'));
+
+      document.getElementById('topNav').addEventListener('click', e => {
+        const btn = e.target.closest('[data-view]');
+        if (!btn) return;
+        navigateTo(btn.getAttribute('data-view'));
+      });
+
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('topNav').classList.toggle('open');
+      });
+
+      document.querySelectorAll('.filter-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          state.filterMode = pill.getAttribute('data-filter');
+          saveState();
+          renderActiveView();
+        });
+      });
+
+      // Search
+      const searchInput = document.getElementById('globalSearch');
+      const searchDropdown = document.getElementById('searchDropdown');
+
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        if (!q) {
+          searchDropdown.classList.remove('open');
+          searchDropdown.innerHTML = '';
+          return;
+        }
+        const matches = SEARCH_INDEX.filter(m =>
+          m.title.toLowerCase().includes(q) || m.sub.toLowerCase().includes(q)
+        ).slice(0, 15);
+        searchDropdown._matches = matches;
+        searchDropdown.innerHTML = matches.length ? matches.map((m, idx) => `
+          <div class="search-hit" data-hit-idx="${idx}">
+            <div>
+              <div class="search-hit-title">${esc(m.title)}</div>
+              <div class="search-hit-sub">${esc(m.sub)}</div>
+            </div>
+            <span style="font-size:12px;color:var(--teal);font-weight:700;">Open →</span>
+          </div>
+        `).join('') : `<div class="search-hit"><span class="search-hit-sub">No match for "${esc(q)}"</span></div>`;
+        searchDropdown.classList.add('open');
+      });
+
+      searchDropdown.addEventListener('click', e => {
+        const hitEl = e.target.closest('[data-hit-idx]');
+        if (!hitEl || !searchDropdown._matches) return;
+        const hit = searchDropdown._matches[Number(hitEl.getAttribute('data-hit-idx'))];
+        searchDropdown.classList.remove('open');
+        searchInput.value = '';
+        if (hit) navigateTo(hit.view, hit);
+      });
+
+      document.addEventListener('click', e => {
+        if (!e.target.closest('.search-box')) searchDropdown.classList.remove('open');
+      });
+
+      document.getElementById('btnNextDayJump').addEventListener('click', () => {
+        const nxt = getNextIncompleteDay();
+        navigateTo('roadmap', { day: nxt.day });
+        showToast(`Opened Day ${String(nxt.day).padStart(2, '0')} (${nxt.shortDate})`);
+      });
+
+      document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
+      const resetModal = document.getElementById('resetModal');
+      document.getElementById('btnResetModal').addEventListener('click', () => resetModal.classList.add('open'));
+      document.getElementById('btnCancelReset').addEventListener('click', () => resetModal.classList.remove('open'));
+      document.getElementById('btnConfirmReset').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state = defaultState();
+        saveState();
+        resetModal.classList.remove('open');
+        renderActiveView();
+        showToast('All progress and mistake logs cleared.');
+      });
+
+      // Delegated Content Interactions
+      const contentArea = document.getElementById('contentArea');
+
+      contentArea.addEventListener('click', e => {
+        if (e.target.closest('#btnStartCurDay')) {
+          navigateTo('roadmap', { day: state.selectedDay });
+          return;
+        }
+        const goView = e.target.closest('[data-go-view]');
+        if (goView) {
+          navigateTo(goView.getAttribute('data-go-view'));
+          return;
+        }
+        const jumpDay = e.target.closest('[data-jump-day]');
+        if (jumpDay) {
+          navigateTo('roadmap', { day: Number(jumpDay.getAttribute('data-jump-day')) });
+          return;
+        }
+        const selDay = e.target.closest('[data-select-day]');
+        if (selDay) {
+          state.selectedDay = Number(selDay.getAttribute('data-select-day'));
+          saveState();
+          renderRoadmap();
+          updateGlobalHeader();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        const compNext = e.target.closest('#btnCompleteAndNext');
+        if (compNext) {
+          const cur = Number(compNext.getAttribute('data-cur'));
+          const nxt = Number(compNext.getAttribute('data-next'));
+          state.checks[dayCheckId(cur)] = true;
+          state.selectedDay = nxt;
+          saveState();
+          renderRoadmap();
+          updateGlobalHeader();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          showToast(`Day ${String(cur).padStart(2, '0')} complete! Moved to Day ${String(nxt).padStart(2, '0')}.`);
+          return;
+        }
+        const toggleGrp = e.target.closest('[data-toggle-group]');
+        if (toggleGrp) {
+          const [dNum, gIdx] = toggleGrp.getAttribute('data-toggle-group').split(':').map(Number);
+          const dayObj = DAYS_25.find(x => x.day === dNum);
+          if (!dayObj || !dayObj.problemGroups || !dayObj.problemGroups[gIdx]) return;
+          const items = dayObj.problemGroups[gIdx].items;
+          const allChecked = items.every((_, pIdx) => !!state.checks[probId(dNum, gIdx, pIdx)]);
+          items.forEach((_, pIdx) => { state.checks[probId(dNum, gIdx, pIdx)] = !allChecked; });
+          saveState();
+          renderRoadmap();
+          updateGlobalHeader();
+          return;
+        }
+        if (e.target.closest('#btnOpenMistakeLog')) {
+          navigateTo('timetable', { timetableTab: 'mcrt' });
+          return;
+        }
+        const ttTab = e.target.closest('[data-tt-tab]');
+        if (ttTab) {
+          state.timetableTab = ttTab.getAttribute('data-tt-tab');
+          saveState();
+          renderTimetableAndMcrt();
+          return;
+        }
+        const modTab = e.target.closest('[data-mod-tab]');
+        if (modTab) {
+          state.modulesTab = modTab.getAttribute('data-mod-tab');
+          saveState();
+          renderModules();
+          return;
+        }
+        if (e.target.closest('#btnClearTimetable')) {
+          DAILY_TIMETABLE.forEach(t => { state.dailyTimetable[t.id] = false; });
+          saveState();
+          renderTimetableAndMcrt();
+          showToast("Cleared today's timetable marks.");
+          return;
+        }
+        const delM = e.target.closest('[data-del-mistake]');
+        if (delM) {
+          const idx = Number(delM.getAttribute('data-del-mistake'));
+          state.mistakes.splice(idx, 1);
+          saveState();
+          renderTimetableAndMcrt();
+          return;
+        }
+      });
+
+      contentArea.addEventListener('change', e => {
+        const chkId = e.target.getAttribute('data-chk-id');
+        if (chkId) {
+          state.checks[chkId] = e.target.checked;
+          saveState();
+          renderActiveView();
+          if (e.target.checked) showToast('Saved!');
+          return;
+        }
+        const ttId = e.target.getAttribute('data-tt-id');
+        if (ttId) {
+          state.dailyTimetable[ttId] = e.target.checked;
+          saveState();
+          renderTimetableAndMcrt();
+          return;
+        }
+        const mChk = e.target.getAttribute('data-mistake-chk');
+        if (mChk) {
+          const [idxStr, field] = mChk.split(':');
+          const row = state.mistakes[Number(idxStr)];
+          if (row) {
+            row[field] = e.target.checked;
+            saveState();
+            renderTimetableAndMcrt();
+          }
+        }
+      });
+
+      contentArea.addEventListener('input', e => {
+        const noteId = e.target.getAttribute('data-note-id');
+        if (noteId) {
+          state.notes[noteId] = e.target.value;
+          saveState();
+          return;
+        }
+        if (e.target.id === 'patternFilterInput') {
+          state.patternSearch = e.target.value;
+          saveState();
+          const pos = e.target.selectionStart;
+          renderModules();
+          const el = document.getElementById('patternFilterInput');
+          if (el) { el.focus(); el.setSelectionRange(pos, pos); }
+        }
+      });
+
+      contentArea.addEventListener('submit', e => {
+        if (e.target.id === 'mistakeForm') {
+          e.preventDefault();
+          const date = document.getElementById('mDate').value.trim();
+          const prob = document.getElementById('mProb').value.trim();
+          const reason = document.getElementById('mReason').value;
+          const action = document.getElementById('mAction').value.trim();
+          if (!date || !prob || !action) return;
+          state.mistakes.unshift({ date, prob, reason, action, r1: false, r3: false });
+          saveState();
+          renderTimetableAndMcrt();
+          showToast('Added to Mistake Log');
+        }
+      });
+
+      // Boot
+      renderActiveView();
+    })();
+  </script>
+</body>
+</html>

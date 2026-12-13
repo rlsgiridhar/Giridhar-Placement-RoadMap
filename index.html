@@ -583,6 +583,72 @@
     }
     .prob-item.is-hidden-filter { display: none !important; }
 
+    .prob-flag-btn {
+      border: none;
+      background: transparent;
+      color: #94A3B8;
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1;
+      padding: 2px 3px;
+      border-radius: 4px;
+      transition: color 0.15s, background 0.15s;
+    }
+    .prob-flag-btn:hover { color: var(--amber); background: var(--amber-soft); }
+    .prob-flag-btn.flagged { color: var(--amber); }
+
+    /* Compact Focus Timer Pill */
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 99px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .timer-pill.running {
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+      color: var(--teal);
+    }
+    .timer-clock {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      min-width: 42px;
+      text-align: center;
+    }
+    .timer-mini-btn {
+      border: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+    .timer-mini-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .timer-min-input {
+      width: 44px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 4px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy);
+      text-align: center;
+      outline: none;
+    }
+    .timer-min-input:focus { border-color: var(--teal); }
+
     /* Alert / Target Callout */
     .callout {
       padding: 13px 16px;
@@ -708,6 +774,57 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
+    /* Celebration Popup & Confetti */
+    @keyframes popCelebrate {
+      0% { opacity: 0; transform: scale(0.86) translateY(14px); }
+      70% { opacity: 1; transform: scale(1.02) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .celebrate-box {
+      background: var(--bg);
+      border: 1px solid var(--teal-border);
+      border-top: 5px solid var(--teal);
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 28px 24px 22px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      animation: popCelebrate 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .celebrate-badge {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--green-soft);
+      border: 2px solid var(--green-border);
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 14px;
+      font-size: 26px;
+      font-weight: 800;
+    }
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 150;
+    }
+    @keyframes confettiFall {
+      0% { opacity: 1; transform: translateY(-20px) rotate(0deg); }
+      100% { opacity: 0; transform: translateY(105vh) rotate(540deg); }
+    }
+    .confetti-piece {
+      position: absolute;
+      top: -12px;
+      width: 9px;
+      height: 14px;
+      border-radius: 2px;
+      animation: confettiFall linear forwards;
+    }
+
     /* Responsive */
     @media (max-width: 900px) {
       .top-nav {
@@ -752,13 +869,21 @@
       <nav class="top-nav" id="topNav" aria-label="Primary Navigation">
         <button class="top-nav-btn active" data-view="overview">Overview</button>
         <button class="top-nav-btn" data-view="roadmap">25-Day Roadmap</button>
-        <button class="top-nav-btn" data-view="timetable">Timetable &amp; MCRT</button>
+        <button class="top-nav-btn" data-view="revisions">Flagged (<span id="navFlagCount">0</span>)</button>
+        <button class="top-nav-btn" data-view="timetable">Timetable &amp; CRT</button>
         <button class="top-nav-btn" data-view="modules">Modules &amp; Patterns</button>
         <button class="top-nav-btn" data-view="tracker">25-Day Tracker</button>
       </nav>
 
       <div class="header-right">
-        <div class="progress-pill" title="Overall completion across days & problems">
+        <div class="timer-pill" id="timerPill" title="Editable Study Focus Timer (saved automatically)">
+          <span class="timer-clock" id="timerDisplay">25:00</span>
+          <input type="number" id="timerMinutesInput" class="timer-min-input" min="1" max="360" value="25" title="Edit study minutes (1–360)" aria-label="Study minutes" />
+          <span style="font-size:11px;color:var(--text-muted);margin-left:-3px;">m</span>
+          <button class="timer-mini-btn" id="btnTimerToggle" type="button">Start</button>
+          <button class="timer-mini-btn" id="btnTimerReset" type="button" title="Reset timer">↺</button>
+        </div>
+        <div class="progress-pill" title="Overall completion across 25 days">
           <span>Done</span>
           <strong id="globalPct">0%</strong>
         </div>
@@ -801,6 +926,7 @@
   <main class="content-area" id="contentArea">
     <section class="page-view active" id="view-overview"></section>
     <section class="page-view" id="view-roadmap"></section>
+    <section class="page-view" id="view-revisions"></section>
     <section class="page-view" id="view-timetable"></section>
     <section class="page-view" id="view-modules"></section>
     <section class="page-view" id="view-tracker"></section>
@@ -819,6 +945,27 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="celebrateModal">
+    <div class="celebrate-box">
+      <div class="celebrate-badge" id="celebrateIcon">✓</div>
+      <div class="eyebrow" id="celebrateEyebrow">DAY COMPLETED</div>
+      <h3 id="celebrateTitle" style="font-size:22px;color:var(--navy);margin-bottom:6px;">Great Work!</h3>
+      <p id="celebrateMsg" style="font-size:13.8px;color:var(--text-2);margin-bottom:16px;"></p>
+      <div class="card-soft" style="margin-bottom:18px;padding:10px 14px;">
+        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px;">
+          <span id="celebrateDaysText">1 / 25 Days</span>
+          <span id="celebratePctText" style="color:var(--teal);">4%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="celebrateBar" style="width:4%;"></div></div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+        <button class="btn" id="btnCloseCelebrate">Stay Here</button>
+        <button class="btn btn-teal" id="btnCelebrateNext">Continue to Next Day →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="confetti-layer" id="confettiLayer"></div>
   <div class="toast" id="toast"></div>
 
   <script>
@@ -828,18 +975,18 @@
 
     const PLAN_AT_GLANCE = [
       { days: 'Days 1–4', desc: 'Coding 101: Programming fundamentals, flow controls, arrays, matrices, patterns and strings.' },
-      { days: 'Days 5–6', desc: 'MCRT 1 & 2: Fundamentals, arrays, matrices, patterns and strings.' },
+      { days: 'Days 5–6', desc: 'CRT 1 & 2: Fundamentals, arrays, matrices, patterns and strings.' },
       { days: 'Days 7–11', desc: 'Smart Coder I–II: Complexity, bit manipulation, recursion, backtracking, sorting, searching, hashing and subarrays.' },
-      { days: 'Days 12–13', desc: 'MCRT 3 & 4: Module I and Module II assessment.' },
+      { days: 'Days 12–13', desc: 'CRT 3 & 4: Module I and Module II assessment.' },
       { days: 'Days 14–18', desc: 'Smart Coder II–III: Strings/rolling hash, stacks, queues, linked lists, trees, heaps and Trie.' },
-      { days: 'Days 19–20', desc: 'MCRT 5 & 6: Module III assessment.' },
+      { days: 'Days 19–20', desc: 'CRT 5 & 6: Module III assessment.' },
       { days: 'Days 21–25', desc: 'Smart Coder IV: DP, Knapsack, Matrix DP, Graph Theory and final mock assessment.' }
     ];
 
     const HOW_TO_USE = [
       'Follow the day order. Each day lists concepts, platform problems and code implementations.',
       'Solve the Main problems first. Move to Practice and Stretch problems only after you understand the pattern.',
-      'Use every Friday and Saturday for MCRT, mistake analysis and re-solving weak questions.',
+      'Use every Friday and Saturday for CRT, mistake analysis and re-solving weak questions.',
       'Keep your own code files and a mistake log. Mark a day complete only after you can code independently.'
     ];
 
@@ -994,10 +1141,10 @@
       },
       {
         day: 5, dateLabel: 'FRIDAY, 18 DECEMBER 2026', shortDate: '18 Dec', iso: '2026-12-18',
-        title: 'MCRT 1 — Fundamentals', module: 'Assessment day', isMcrt: true,
+        title: 'CRT 1 — Fundamentals', module: 'Assessment day', isMcrt: true,
         afterTest: 'Test variables, data types, operators, input/output, conditions, loops, number programs and basic arrays. After the test, identify your five weakest questions and solve them again without looking at the answers.',
         mcrtChecklist: [
-          'Complete MCRT 1 Assessment',
+          'Complete CRT 1 Assessment',
           'Record every incorrect or incomplete answer in Mistake Log',
           'Identify 5 weakest questions from Fundamentals & Basic Arrays',
           'Re-solve all 5 weakest questions without looking at answers'
@@ -1005,10 +1152,10 @@
       },
       {
         day: 6, dateLabel: 'SATURDAY, 19 DECEMBER 2026', shortDate: '19 Dec', iso: '2026-12-19',
-        title: 'MCRT 2 — Arrays, Matrices and Strings', module: 'Assessment day', isMcrt: true,
+        title: 'CRT 2 — Arrays, Matrices and Strings', module: 'Assessment day', isMcrt: true,
         afterTest: 'Test array traversal, searching, sorting and reversing; matrix operations; pattern printing; string manipulation and character frequency. Re-write matrix transpose, array reversal, string reversal and anagram checking.',
         mcrtChecklist: [
-          'Complete MCRT 2 Assessment',
+          'Complete CRT 2 Assessment',
           'Log all mistakes and weak patterns in Mistake Log',
           'Re-write matrix transpose & array reversal from scratch',
           'Re-write string reversal & anagram checking from scratch'
@@ -1113,20 +1260,20 @@
       },
       {
         day: 12, dateLabel: 'FRIDAY, 25 DECEMBER 2026', shortDate: '25 Dec', iso: '2026-12-25',
-        title: 'MCRT 3 — Module I and Sorting/Search', module: 'Assessment day', isMcrt: true,
+        title: 'CRT 3 — Module I and Sorting/Search', module: 'Assessment day', isMcrt: true,
         afterTest: 'Test complexity analysis, binary conversion, bit manipulation, recursion, backtracking, sorting and searching.',
         mcrtChecklist: [
-          'Complete MCRT 3 Assessment',
+          'Complete CRT 3 Assessment',
           'Log all mistakes (bit masks, recursion, sorting/searching) in Mistake Log',
           'Re-code missed Module I & Sorting/Searching questions without notes'
         ]
       },
       {
         day: 13, dateLabel: 'SATURDAY, 26 DECEMBER 2026', shortDate: '26 Dec', iso: '2026-12-26',
-        title: 'MCRT 4 — Module II', module: 'Assessment day', isMcrt: true,
+        title: 'CRT 4 — Module II', module: 'Assessment day', isMcrt: true,
         afterTest: 'Test hashing, frequency counting, two pointers, subarrays, prefix sum, sliding window and strings. Re-implement binary search, hashing and string matching after the test.',
         mcrtChecklist: [
-          'Complete MCRT 4 Assessment',
+          'Complete CRT 4 Assessment',
           'Log all Module II mistakes in Mistake Log',
           'Re-implement binary search, hashing & string matching from scratch'
         ]
@@ -1228,20 +1375,20 @@
       },
       {
         day: 19, dateLabel: 'FRIDAY, 1 JANUARY 2027', shortDate: '1 Jan', iso: '2027-01-01',
-        title: 'MCRT 5 — Stacks, Queues and Linked Lists', module: 'Assessment day', isMcrt: true,
+        title: 'CRT 5 — Stacks, Queues and Linked Lists', module: 'Assessment day', isMcrt: true,
         afterTest: 'Test stack/queue implementation, circular queue, deque, monotonic stack, linked-list insert/delete/reverse, cycle detection and LRU cache. Revisit every pointer mistake.',
         mcrtChecklist: [
-          'Complete MCRT 5 Assessment',
+          'Complete CRT 5 Assessment',
           'Log all Stack/Queue/Linked List pointer mistakes in Mistake Log',
           'Re-code LRU Cache & pointer manipulations cleanly from scratch'
         ]
       },
       {
         day: 20, dateLabel: 'SATURDAY, 2 JANUARY 2027', shortDate: '2 Jan', iso: '2027-01-02',
-        title: 'MCRT 6 — Trees, BST and Heaps', module: 'Assessment day', isMcrt: true,
+        title: 'CRT 6 — Trees, BST and Heaps', module: 'Assessment day', isMcrt: true,
         afterTest: 'Test recursive and iterative traversals, height/depth, BST operations, LCA, diameter, maximum path sum, min/max heap, priority queues and Trie basics.',
         mcrtChecklist: [
-          'Complete MCRT 6 Assessment',
+          'Complete CRT 6 Assessment',
           'Log all Tree/BST/Heap/Trie gaps in Mistake Log',
           'Re-code Tree traversals, LCA & Min Heap without notes'
         ]
@@ -1406,12 +1553,12 @@
     ];
 
     const MCRT_SCHEDULE = [
-      { dayNum: 5, date: 'FRI · DEC 18', label: 'MCRT 1', scope: 'Programming fundamentals, operators, conditions, loops, number problems and basic arrays.' },
-      { dayNum: 6, date: 'SAT · DEC 19', label: 'MCRT 2', scope: 'Arrays, matrices, patterns and strings.' },
-      { dayNum: 12, date: 'FRI · DEC 25', label: 'MCRT 3', scope: 'Module I: complexity, binary conversion, bit manipulation, recursion, backtracking, sorting and searching.' },
-      { dayNum: 13, date: 'SAT · DEC 26', label: 'MCRT 4', scope: 'Module II: hashing, frequency counting, two pointers, subarrays, prefix sum, sliding window and strings.' },
-      { dayNum: 19, date: 'FRI · JAN 1', label: 'MCRT 5', scope: 'Stacks, queues and linked lists; include LRU cache.' },
-      { dayNum: 20, date: 'SAT · JAN 2', label: 'MCRT 6', scope: 'Trees, BST, heaps, priority queues and Trie basics.' }
+      { dayNum: 5, date: 'FRI · DEC 18', label: 'CRT 1', scope: 'Programming fundamentals, operators, conditions, loops, number problems and basic arrays.' },
+      { dayNum: 6, date: 'SAT · DEC 19', label: 'CRT 2', scope: 'Arrays, matrices, patterns and strings.' },
+      { dayNum: 12, date: 'FRI · DEC 25', label: 'CRT 3', scope: 'Module I: complexity, binary conversion, bit manipulation, recursion, backtracking, sorting and searching.' },
+      { dayNum: 13, date: 'SAT · DEC 26', label: 'CRT 4', scope: 'Module II: hashing, frequency counting, two pointers, subarrays, prefix sum, sliding window and strings.' },
+      { dayNum: 19, date: 'FRI · JAN 1', label: 'CRT 5', scope: 'Stacks, queues and linked lists; include LRU cache.' },
+      { dayNum: 20, date: 'SAT · JAN 2', label: 'CRT 6', scope: 'Trees, BST, heaps, priority queues and Trie basics.' }
     ];
 
     const POST_MCRT_STEPS = [
@@ -1436,7 +1583,7 @@
       { folder: '03_MODULE_II', desc: 'Sorting, searching, hashing, subarrays, strings, mixed bag.' },
       { folder: '04_MODULE_III', desc: 'Stacks, queues, linked lists, trees, heaps, Trie.' },
       { folder: '05_MODULE_IV', desc: 'Dynamic programming and graph algorithms.' },
-      { folder: '06_MCRT', desc: 'Test solutions, wrong answers and corrected implementations.' }
+      { folder: '06_CRT', desc: 'Test solutions, wrong answers and corrected implementations.' }
     ];
   </script>
 
@@ -1463,12 +1610,18 @@
           selectedDay: getDefaultDay(),
           timetableTab: 'schedule',
           modulesTab: 'syllabus',
+          trackerTab: 'table',
           filterMode: 'all',
           patternSearch: '',
           checks: {},
+          flags: {},
           dailyTimetable: {},
           notes: {},
-          mistakes: []
+          mistakes: [],
+          focusMinutes: 0,
+          timerPresetMins: 25,
+          timerSecondsLeft: 25 * 60,
+          timerEndAt: null
         };
       }
 
@@ -1477,7 +1630,15 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return defaultState();
           const parsed = JSON.parse(raw);
-          return Object.assign(defaultState(), parsed || {});
+          const merged = Object.assign(defaultState(), parsed || {});
+          merged.checks = merged.checks && typeof merged.checks === 'object' ? merged.checks : {};
+          merged.flags = merged.flags && typeof merged.flags === 'object' ? merged.flags : {};
+          merged.dailyTimetable = merged.dailyTimetable && typeof merged.dailyTimetable === 'object' ? merged.dailyTimetable : {};
+          merged.notes = merged.notes && typeof merged.notes === 'object' ? merged.notes : {};
+          merged.mistakes = Array.isArray(merged.mistakes) ? merged.mistakes : [];
+          merged.timerPresetMins = Math.min(360, Math.max(1, parseInt(merged.timerPresetMins, 10) || 25));
+          merged.timerSecondsLeft = Math.max(0, parseInt(merged.timerSecondsLeft, 10) || (merged.timerPresetMins * 60));
+          return merged;
         } catch (e) {
           return defaultState();
         }
@@ -1650,6 +1811,30 @@
         return DAYS_25.find(d => !state.checks[dayCheckId(d.day)]) || DAYS_25[0];
       }
 
+      function getFlaggedProblems() {
+        const flagged = [];
+        DAYS_25.forEach(d => {
+          if (!d.problemGroups) return;
+          d.problemGroups.forEach((grp, gIdx) => {
+            grp.items.forEach((pname, pIdx) => {
+              const pid = probId(d.day, gIdx, pIdx);
+              if (state.flags && state.flags[pid]) {
+                flagged.push({
+                  pid,
+                  day: d.day,
+                  shortDate: d.shortDate,
+                  groupLabel: grp.label,
+                  type: grp.type,
+                  name: pname,
+                  done: !!state.checks[pid]
+                });
+              }
+            });
+          });
+        });
+        return flagged;
+      }
+
       /* =====================================================================
          SEARCH INDEX
          ===================================================================== */
@@ -1700,9 +1885,15 @@
          ===================================================================== */
       function updateGlobalHeader() {
         const st = computeStats();
+        const flagCount = getFlaggedProblems().length;
         document.getElementById('globalPct').textContent = st.overallPctStr;
+        const fcEl = document.getElementById('navFlagCount');
+        if (fcEl) fcEl.textContent = String(flagCount);
         document.querySelectorAll('#topNav [data-view]').forEach(btn => {
           btn.classList.toggle('active', btn.getAttribute('data-view') === state.activeView);
+        });
+        document.querySelectorAll('.filter-pill').forEach(p => {
+          p.classList.toggle('active', p.getAttribute('data-filter') === state.filterMode);
         });
       }
 
@@ -1711,6 +1902,7 @@
         if (opts && opts.day) state.selectedDay = opts.day;
         if (opts && opts.timetableTab) state.timetableTab = opts.timetableTab;
         if (opts && opts.modulesTab) state.modulesTab = opts.modulesTab;
+        if (opts && opts.trackerTab) state.trackerTab = opts.trackerTab;
         if (opts && opts.patternFilter !== undefined) state.patternSearch = opts.patternFilter;
         saveState();
 
@@ -1738,10 +1930,11 @@
             <div style="flex:1;min-width:260px;">
               <div class="eyebrow">PERSONAL STUDY WORKBOOK • 14 DEC 2026 – 7 JAN 2027</div>
               <h1 class="hero-title">THE 25-DAY CODING &amp; DSA INTENSIVE STUDY PLAN</h1>
-              <p class="page-subtitle" style="margin-top:6px;">Coding 101 Modules 5–8 | Smart Coder Modules I–IV — built strictly around your Smart Interviews Basic &amp; Primary banks and 6 Friday/Saturday MCRT assessment days.</p>
+              <p class="page-subtitle" style="margin-top:6px;">Coding 101 Modules 5–8 | Smart Coder Modules I–IV — built strictly around your Smart Interviews Basic &amp; Primary banks and 6 Friday/Saturday CRT assessment days.</p>
               <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;">
                 <button class="btn btn-teal btn-lg" id="btnStartCurDay">Open Day ${String(curDay.day).padStart(2, '0')} (${esc(curDay.shortDate)}) →</button>
-                <button class="btn" data-go-view="timetable">Daily Timetable &amp; MCRT</button>
+                <button class="btn" data-go-view="revisions">Flagged Questions (${getFlaggedProblems().length})</button>
+                <button class="btn" data-go-view="timetable">Daily Timetable &amp; CRT</button>
                 <button class="btn" data-go-view="modules">Modules &amp; 24 Patterns</button>
               </div>
             </div>
@@ -1770,9 +1963,9 @@
               <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${st.cwlDone}/${st.cwlTotal} checklist items</div>
             </div>
             <div class="card" style="padding:15px;">
-              <div class="eyebrow" style="margin-bottom:2px;">MCRT &amp; Today's Slots</div>
-              <div style="font-size:16px;font-weight:800;color:var(--navy);">6 Assessment Days</div>
-              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Timetable today: ${ttDone}/${DAILY_TIMETABLE.length} slots</div>
+              <div class="eyebrow" style="margin-bottom:2px;">Focus &amp; Flagged Queue</div>
+              <div style="font-size:16px;font-weight:800;color:var(--navy);">${state.focusMinutes || 0} mins • ${getFlaggedProblems().length} flagged</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Timetable today: ${ttDone}/${DAILY_TIMETABLE.length} slots • <button type="button" style="border:none;background:none;padding:0;color:var(--teal);font-weight:700;cursor:pointer;font-size:12px;" data-go-view="revisions">Open Flagged →</button></div>
             </div>
           </div>
 
@@ -1853,7 +2046,7 @@
 
             <div style="display:flex;flex-direction:column;gap:14px;">
               <div class="callout">
-                <strong>REALISTIC EXPECTATION:</strong> Your uploaded banks contain 362 platform problems in total (112 Basic + 250 Primary), plus additional interview practice. This 25-day schedule selects representative questions by pattern and covers the listed syllabus areas. It does not guarantee that all 362 platform questions can be mastered independently in 25 days, especially with six MCRT days.
+                <strong>REALISTIC EXPECTATION:</strong> Your uploaded banks contain 362 platform problems in total (112 Basic + 250 Primary), plus additional interview practice. This 25-day schedule selects representative questions by pattern and covers the listed syllabus areas. It does not guarantee that all 362 platform questions can be mastered independently in 25 days, especially with six CRT days.
               </div>
               <div class="callout callout-teal">
                 <strong>FINAL RULE:</strong> Understand → Identify the pattern → Plan → Code independently → Test edge cases → Analyse complexity → Re-solve later.
@@ -1879,7 +2072,7 @@
         if (d.isMcrt) {
           bodyHtml = `
             <div class="callout" style="margin-bottom:16px;font-weight:700;letter-spacing:.03em;">
-              MCRT ASSESSMENT DAY — Reserved for testing and correction. Avoid starting large new topics today.
+              CRT ASSESSMENT DAY — Reserved for testing and correction. Avoid starting large new topics today.
             </div>
             <div class="card-soft" style="margin-bottom:16px;">
               <h4 style="font-size:14.5px;color:var(--navy);margin-bottom:6px;">After the Test</h4>
@@ -1901,7 +2094,7 @@
               </div>
             </div>
             <div style="margin-bottom:10px;">
-              <button class="btn btn-sm btn-teal" id="btnOpenMistakeLog">Open MCRT Mistake Log →</button>
+              <button class="btn btn-sm btn-teal" id="btnOpenMistakeLog">Open CRT Mistake Log →</button>
             </div>
           `;
         } else {
@@ -1924,7 +2117,10 @@
 
             <div style="margin-bottom:18px;">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
-                <h4 style="font-size:15px;color:var(--navy);">2. Problems to Solve (${pStat.done}/${pStat.total} done)</h4>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                  <h4 style="font-size:15px;color:var(--navy);">2. Problems to Solve (${pStat.done}/${pStat.total} done)</h4>
+                  <button type="button" class="btn btn-sm" data-go-view="revisions" style="font-size:11.5px;padding:3px 9px;">⚑ Flagged (${getFlaggedProblems().length})</button>
+                </div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
                   <span class="badge badge-basic">[B] Basic</span>
                   <span class="badge badge-primary">[P] Primary</span>
@@ -1947,11 +2143,15 @@
                       ${grp.items.map((pname, pIdx) => {
                         const pid = probId(d.day, gIdx, pIdx);
                         const pdone = !!state.checks[pid];
+                        const pflag = !!(state.flags && state.flags[pid]);
                         return `
-                          <label class="prob-item ${pdone ? 'done' : ''} ${filterHide(pdone)}">
-                            <input type="checkbox" class="chk-input" data-chk-id="${pid}" ${pdone ? 'checked' : ''} />
-                            <span>${esc(pname)}</span>
-                          </label>
+                          <span class="prob-item ${pdone ? 'done' : ''} ${filterHide(pdone)}">
+                            <label class="chk-wrap" style="align-items:center;gap:6px;flex:1;">
+                              <input type="checkbox" class="chk-input" data-chk-id="${pid}" ${pdone ? 'checked' : ''} style="margin-top:0;" />
+                              <span>${esc(pname)}</span>
+                            </label>
+                            <button type="button" class="prob-flag-btn ${pflag ? 'flagged' : ''}" data-flag-prob="${pid}" title="${pflag ? 'Remove revision flag' : 'Flag for 1d/3d revision'}">${pflag ? '⚑' : '☆'}</button>
+                          </span>
                         `;
                       }).join('')}
                     </div>
@@ -1997,7 +2197,7 @@
 
           <div class="card" style="padding:14px 16px;margin-bottom:18px;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
-              <strong style="font-size:13px;color:var(--navy);">Days 01 – 25 Stepper (Amber = Fri/Sat MCRT Assessment Day)</strong>
+              <strong style="font-size:13px;color:var(--navy);">Days 01 – 25 Stepper (Amber = Fri/Sat CRT Assessment Day)</strong>
               <span style="font-size:12px;color:var(--text-muted);">${st.daysDone}/25 days done</span>
             </div>
             <div class="day-stepper" style="margin-bottom:0;">
@@ -2008,7 +2208,7 @@
                   <button class="day-chip ${sel ? 'selected' : ''} ${done ? 'completed' : ''} ${item.isMcrt ? 'is-mcrt' : ''} ${filterHide(done)}" data-select-day="${item.day}">
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;">
                       <strong style="font-size:12px;color:${sel ? 'var(--navy)' : 'var(--text)'};">D${String(item.day).padStart(2, '0')} • ${esc(item.shortDate)}</strong>
-                      <span style="font-size:11px;font-weight:700;color:${done ? 'var(--green)' : item.isMcrt ? 'var(--amber)' : 'var(--text-muted)'};">${done ? '✓' : item.isMcrt ? 'MCRT' : ''}</span>
+                      <span style="font-size:11px;font-weight:700;color:${done ? 'var(--green)' : item.isMcrt ? 'var(--amber)' : 'var(--text-muted)'};">${done ? '✓' : item.isMcrt ? 'CRT' : ''}</span>
                     </div>
                     <div style="font-size:11px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(item.title)}</div>
                   </button>
@@ -2059,7 +2259,7 @@
           <div class="card" style="margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
             <div>
               <strong style="font-size:16px;color:var(--navy);">Normal Study-Day Timetable (${ttDone} / ${DAILY_TIMETABLE.length} done today)</strong>
-              <div style="font-size:13px;color:var(--text-2);">6:30 AM – 8:00 PM structured routine for non-MCRT days.</div>
+              <div style="font-size:13px;color:var(--text-2);">6:30 AM – 8:00 PM structured routine for non-CRT days.</div>
             </div>
             <button class="btn btn-sm" id="btnClearTimetable">Clear Today's Marks</button>
           </div>
@@ -2091,7 +2291,7 @@
         const mcrtHtml = `
           <div class="card" style="margin-bottom:18px;">
             <h3 style="font-size:17px;color:var(--navy);margin-bottom:6px;">Friday and Saturday Assessment Routine</h3>
-            <p style="font-size:13.5px;color:var(--text-2);margin-bottom:12px;">MCRT days are reserved for testing and correction. Avoid starting large new topics on these days.</p>
+            <p style="font-size:13.5px;color:var(--text-2);margin-bottom:12px;">CRT days are reserved for testing and correction. Avoid starting large new topics on these days.</p>
             <div class="table-wrap">
               <table>
                 <thead>
@@ -2120,7 +2320,7 @@
           </div>
 
           <div class="card" style="margin-bottom:18px;">
-            <h3 style="font-size:16px;color:var(--navy);margin-bottom:8px;">What to Do After Every MCRT</h3>
+            <h3 style="font-size:16px;color:var(--navy);margin-bottom:8px;">What to Do After Every CRT</h3>
             <div style="display:flex;flex-direction:column;gap:7px;">
               ${POST_MCRT_STEPS.map((step, i) => {
                 const id = `post-mcrt-${i}`;
@@ -2141,8 +2341,8 @@
 
             <form id="mistakeForm" class="grid grid-4" style="gap:10px;margin-bottom:16px;align-items:end;">
               <div>
-                <label style="font-size:11.5px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:4px;">Date / MCRT</label>
-                <input type="text" id="mDate" class="input" placeholder="e.g., 18 Dec / MCRT 1" required />
+                <label style="font-size:11.5px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:4px;">Date / CRT</label>
+                <input type="text" id="mDate" class="input" placeholder="e.g., 18 Dec / CRT 1" required />
               </div>
               <div>
                 <label style="font-size:11.5px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:4px;">Problem Name</label>
@@ -2203,14 +2403,14 @@
           <div class="section-header">
             <div>
               <div class="eyebrow">EXECUTION RHYTHM &amp; ASSESSMENTS</div>
-              <h2 class="page-title">Daily Timetable &amp; MCRT System</h2>
-              <p class="page-subtitle">Follow the 6:30–8:00 routine on study days, and reserve Friday/Saturday for MCRT testing and your Mistake Log.</p>
+              <h2 class="page-title">Daily Timetable &amp; CRT System</h2>
+              <p class="page-subtitle">Follow the 6:30–8:00 routine on study days, and reserve Friday/Saturday for CRT testing and your Mistake Log.</p>
             </div>
           </div>
 
           <div class="subtabs">
             <button class="subtab-btn ${isSched ? 'active' : ''}" data-tt-tab="schedule">Normal Study-Day Timetable (12 Slots)</button>
-            <button class="subtab-btn ${!isSched ? 'active' : ''}" data-tt-tab="mcrt">MCRT Routine &amp; Mistake Log (${state.mistakes.length})</button>
+            <button class="subtab-btn ${!isSched ? 'active' : ''}" data-tt-tab="mcrt">CRT Routine &amp; Mistake Log (${state.mistakes.length})</button>
           </div>
 
           ${isSched ? scheduleHtml : mcrtHtml}
@@ -2358,30 +2558,10 @@
          ===================================================================== */
       function renderTracker() {
         const st = computeStats();
-        document.getElementById('view-tracker').innerHTML = `
-          <div class="section-header">
-            <div>
-              <div class="eyebrow">MASTER COMPLETION TABLE • 14 DEC 2026 – 7 JAN 2027</div>
-              <h2 class="page-title">25-Day Completion Tracker</h2>
-              <p class="page-subtitle">Tick a day only when you have completed the learning, attempted the scheduled problems and done the code practice. For MCRT days, tick after reviewing your mistakes.</p>
-            </div>
-          </div>
+        const flagged = getFlaggedProblems();
+        const tab = state.trackerTab || 'table';
 
-          <div class="grid grid-3" style="margin-bottom:18px;">
-            <div class="card" style="padding:14px 16px;">
-              <div class="eyebrow">Days Completed</div>
-              <div style="font-size:22px;font-weight:800;color:var(--navy);">${st.daysDone} / 25</div>
-            </div>
-            <div class="card" style="padding:14px 16px;">
-              <div class="eyebrow">Platform &amp; Extra Problems</div>
-              <div style="font-size:22px;font-weight:800;color:var(--navy);">${st.probsDone} / ${st.probsTotal}</div>
-            </div>
-            <div class="card" style="padding:14px 16px;">
-              <div class="eyebrow">Code Implementations</div>
-              <div style="font-size:22px;font-weight:800;color:var(--navy);">${st.codeDone} / ${st.codeTotal}</div>
-            </div>
-          </div>
-
+        const tableHtml = `
           <div class="table-wrap">
             <table>
               <thead>
@@ -2403,7 +2583,7 @@
                       <td style="font-weight:600;color:var(--text-2);">${esc(d.shortDate)}</td>
                       <td>
                         <button style="border:none;background:none;padding:0;font:inherit;font-weight:600;color:var(--navy);cursor:pointer;text-align:left;" data-jump-day="${d.day}">
-                          ${esc(d.title)} ${d.isMcrt ? '<span class="badge badge-mcrt" style="margin-left:6px;">MCRT</span>' : ''}
+                          ${esc(d.title)} ${d.isMcrt ? '<span class="badge badge-mcrt" style="margin-left:6px;">CRT</span>' : ''}
                         </button>
                       </td>
                       <td style="font-size:12.5px;color:var(--text-2);">${d.isMcrt ? 'Assessment + Review' : `${ps.done} / ${ps.total}`}</td>
@@ -2417,20 +2597,252 @@
             </table>
           </div>
         `;
+
+        const revHtml = `
+          <div class="card">
+            <h3 style="font-size:17px;color:var(--navy);margin-bottom:4px;">Flagged Revision Queue (${flagged.length})</h3>
+            <p style="font-size:13px;color:var(--text-2);margin-bottom:14px;">Click the ☆ icon on any problem inside the 25-Day Roadmap to add it here for next-day &amp; 3-day re-solving.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:95px;">Day</th>
+                    <th style="width:140px;">Category</th>
+                    <th>Problem</th>
+                    <th style="width:110px;">Solved</th>
+                    <th style="width:140px;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${flagged.length ? flagged.map(f => {
+                    const bCls = f.type === 'basic' ? 'badge-basic' : f.type === 'primary' ? 'badge-primary' : 'badge-extra';
+                    return `
+                      <tr>
+                        <td style="font-weight:700;color:var(--navy);">Day ${String(f.day).padStart(2, '0')} (${esc(f.shortDate)})</td>
+                        <td><span class="badge ${bCls}">${esc(f.groupLabel)}</span></td>
+                        <td style="font-weight:600;color:var(--text);">${esc(f.name)}</td>
+                        <td>${f.done ? '<span class="badge badge-done">✓ Solved</span>' : '<span class="badge badge-muted">Pending</span>'}</td>
+                        <td style="display:flex;gap:6px;">
+                          <button class="btn btn-sm" data-jump-day="${f.day}">Open Day</button>
+                          <button class="btn btn-sm btn-danger" data-flag-prob="${f.pid}">Unflag</button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('') : `
+                    <tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px;">No problems flagged for revision yet. Click ☆ next to any problem in the 25-Day Roadmap to queue it here.</td></tr>
+                  `}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('view-tracker').innerHTML = `
+          <div class="section-header">
+            <div>
+              <div class="eyebrow">MASTER COMPLETION TABLE • 14 DEC 2026 – 7 JAN 2027</div>
+              <h2 class="page-title">25-Day Completion Tracker</h2>
+              <p class="page-subtitle">Tick a day only when you have completed the learning, attempted the scheduled problems and done the code practice. For CRT days, tick after reviewing your mistakes.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-3" style="margin-bottom:18px;">
+            <div class="card" style="padding:14px 16px;">
+              <div class="eyebrow">Days Completed</div>
+              <div style="font-size:22px;font-weight:800;color:var(--navy);">${st.daysDone} / 25</div>
+            </div>
+            <div class="card" style="padding:14px 16px;">
+              <div class="eyebrow">Platform &amp; Extra Problems</div>
+              <div style="font-size:22px;font-weight:800;color:var(--navy);">${st.probsDone} / ${st.probsTotal}</div>
+            </div>
+            <div class="card" style="padding:14px 16px;">
+              <div class="eyebrow">Code Implementations &amp; Focus</div>
+              <div style="font-size:22px;font-weight:800;color:var(--navy);">${st.codeDone}/${st.codeTotal} <span style="font-size:13px;font-weight:600;color:var(--teal);">(${state.focusMinutes || 0}m focus)</span></div>
+            </div>
+          </div>
+
+          <div class="subtabs">
+            <button class="subtab-btn ${tab === 'table' ? 'active' : ''}" data-trk-tab="table">25-Day Completion Table</button>
+            <button class="subtab-btn ${tab === 'revisions' ? 'active' : ''}" data-trk-tab="revisions">Revision Queue (${flagged.length})</button>
+          </div>
+
+          ${tab === 'table' ? tableHtml : revHtml}
+        `;
+      }
+
+      /* =====================================================================
+         DEDICATED FLAGGED QUESTIONS / REVISION QUEUE VIEW
+         ===================================================================== */
+      function renderRevisions() {
+        const flagged = getFlaggedProblems();
+        const pendingCount = flagged.filter(f => !f.done).length;
+        const solvedCount = flagged.filter(f => f.done).length;
+
+        const grouped = new Map();
+        flagged.forEach(f => {
+          if (!grouped.has(f.day)) grouped.set(f.day, []);
+          grouped.get(f.day).push(f);
+        });
+
+        const dayCardsHtml = Array.from(grouped.entries()).map(([dayNum, list]) => {
+          const d = DAYS_25.find(x => x.day === dayNum);
+          const visibleList = list.filter(f => !filterHide(f.done));
+          if (!visibleList.length) return '';
+          return `
+            <div class="card" style="margin-bottom:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:10px;">
+                <div>
+                  <span class="eyebrow" style="margin-bottom:2px;">DAY ${String(dayNum).padStart(2, '0')} • ${esc(d.shortDate)}</span>
+                  <h3 style="font-size:16.5px;color:var(--navy);">${esc(d.title)}</h3>
+                </div>
+                <button class="btn btn-sm" data-jump-day="${dayNum}">Open Day ${String(dayNum).padStart(2, '0')} →</button>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                ${visibleList.map(f => {
+                  const bCls = f.type === 'basic' ? 'badge-basic' : f.type === 'primary' ? 'badge-primary' : 'badge-extra';
+                  return `
+                    <div class="card-soft" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;${f.done ? 'background:var(--green-soft);border-color:var(--green-border);' : ''}">
+                      <label class="chk-wrap" style="align-items:center;flex:1;min-width:220px;">
+                        <input type="checkbox" class="chk-input" data-chk-id="${f.pid}" ${f.done ? 'checked' : ''} style="margin-top:0;" />
+                        <span class="badge ${bCls}">${esc(f.groupLabel)}</span>
+                        <strong style="font-size:13.5px;${f.done ? 'text-decoration:line-through;color:var(--green);' : 'color:var(--navy);'}">${esc(f.name)}</strong>
+                      </label>
+                      <div style="display:flex;align-items:center;gap:8px;">
+                        <span class="badge ${f.done ? 'badge-done' : 'badge-muted'}">${f.done ? '✓ Solved' : 'Needs Revision'}</span>
+                        <button type="button" class="btn btn-sm btn-danger" data-flag-prob="${f.pid}">Remove Flag</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('view-revisions').innerHTML = `
+          <div class="section-header">
+            <div>
+              <div class="eyebrow">1-DAY &amp; 3-DAY RE-SOLVE QUEUE</div>
+              <h2 class="page-title">Flagged Questions</h2>
+              <p class="page-subtitle">Every question you flag with ☆ inside the 25-Day Roadmap is organized here by day so you can re-solve, check off, or clear it in one place.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              ${solvedCount > 0 ? `<button class="btn btn-sm" id="btnClearSolvedFlags">Clear Solved Flags (${solvedCount})</button>` : ''}
+              <button class="btn btn-sm btn-teal" data-go-view="roadmap">Back to Roadmap →</button>
+            </div>
+          </div>
+
+          <div class="grid grid-3" style="margin-bottom:18px;">
+            <div class="card" style="padding:14px 16px;">
+              <div class="eyebrow">Total Flagged</div>
+              <div style="font-size:22px;font-weight:800;color:var(--navy);">${flagged.length}</div>
+            </div>
+            <div class="card" style="padding:14px 16px;">
+              <div class="eyebrow">Pending Re-solve</div>
+              <div style="font-size:22px;font-weight:800;color:var(--amber);">${pendingCount}</div>
+            </div>
+            <div class="card" style="padding:14px 16px;">
+              <div class="eyebrow">Solved &amp; Ready to Clear</div>
+              <div style="font-size:22px;font-weight:800;color:var(--green);">${solvedCount}</div>
+            </div>
+          </div>
+
+          ${flagged.length ? (dayCardsHtml || `<div class="card" style="text-align:center;color:var(--text-muted);padding:26px;">No flagged questions match the current filter (${esc(state.filterMode)}).</div>`) : `
+            <div class="card" style="text-align:center;padding:34px 20px;">
+              <div style="font-size:28px;color:var(--amber);margin-bottom:8px;">☆</div>
+              <h3 style="font-size:17px;color:var(--navy);margin-bottom:6px;">No Flagged Questions Yet</h3>
+              <p style="font-size:13.5px;color:var(--text-2);max-width:460px;margin:0 auto 14px;">Inside the <strong>25-Day Roadmap</strong>, click the <strong>☆</strong> icon next to any problem to save it here for next-day and 3-day revision.</p>
+              <button class="btn btn-teal btn-sm" data-go-view="roadmap">Open 25-Day Roadmap →</button>
+            </div>
+          `}
+        `;
       }
 
       const VIEW_RENDERERS = {
         overview: renderOverview,
         roadmap: renderRoadmap,
+        revisions: renderRevisions,
         timetable: renderTimetableAndMcrt,
         modules: renderModules,
         tracker: renderTracker
       };
 
       function renderActiveView() {
+        if (!VIEW_RENDERERS[state.activeView]) state.activeView = 'overview';
+        document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+        const activeSec = document.getElementById('view-' + state.activeView);
+        if (activeSec) activeSec.classList.add('active');
         const fn = VIEW_RENDERERS[state.activeView] || renderOverview;
         fn();
         updateGlobalHeader();
+      }
+
+      /* =====================================================================
+         DAY COMPLETION REWARD POPUP & CONFETTI ANIMATION
+         ===================================================================== */
+      const ENCOURAGEMENTS = [
+        'Solid discipline! Every solved problem builds permanent pattern intuition.',
+        'Consistency beats intensity—another full day locked into muscle memory.',
+        'Strong execution! Make sure to revisit any flagged mistakes after 1 day.',
+        'One step closer to interview mastery. Keep tracing edge cases carefully!',
+        'Awesome momentum! Review today’s time/space complexities before resting.'
+      ];
+
+      function launchConfetti() {
+        const layer = document.getElementById('confettiLayer');
+        if (!layer || !document.createElement) return;
+        layer.innerHTML = '';
+        const colors = ['#0D9488', '#0F2C4C', '#16A34A', '#F59E0B', '#2563EB'];
+        for (let i = 0; i < 34; i++) {
+          const piece = document.createElement('span');
+          piece.className = 'confetti-piece';
+          piece.style.left = (Math.random() * 98) + '%';
+          piece.style.background = colors[i % colors.length];
+          piece.style.animationDuration = (1.3 + Math.random() * 1.1).toFixed(2) + 's';
+          piece.style.animationDelay = (Math.random() * 0.25).toFixed(2) + 's';
+          layer.appendChild(piece);
+        }
+        clearTimeout(layer._clearTimer);
+        layer._clearTimer = setTimeout(() => { layer.innerHTML = ''; }, 2600);
+      }
+
+      let celebrateTargetNextDay = null;
+
+      function triggerDayCelebration(dayNum, autoNextDay) {
+        const d = DAYS_25.find(x => x.day === dayNum);
+        if (!d) return;
+        const st = computeStats();
+        const isAllDone = st.daysDone === DAYS_25.length;
+        const idx = DAYS_25.findIndex(x => x.day === dayNum);
+        const nextD = idx >= 0 && idx + 1 < DAYS_25.length ? DAYS_25[idx + 1] : null;
+        celebrateTargetNextDay = autoNextDay || (nextD ? nextD.day : null);
+
+        document.getElementById('celebrateIcon').textContent = isAllDone ? '★' : '✓';
+        document.getElementById('celebrateEyebrow').textContent = isAllDone
+          ? 'ALL 25 DAYS COMPLETED!'
+          : `DAY ${String(d.day).padStart(2, '0')} COMPLETE • ${d.shortDate.toUpperCase()}`;
+        document.getElementById('celebrateTitle').textContent = isAllDone
+          ? '25-Day Plan Mastered!'
+          : `${d.title} Done!`;
+        document.getElementById('celebrateMsg').textContent = isAllDone
+          ? 'Incredible achievement! You finished all 25 days of Coding 101 & Smart Coder Modules I–IV. Review your Mistake Log and stay sharp for interviews!'
+          : (d.isMcrt
+              ? 'CRT assessment and mistake review finished! Re-solving weak questions locks in your growth.'
+              : ENCOURAGEMENTS[(dayNum - 1) % ENCOURAGEMENTS.length]);
+        document.getElementById('celebrateDaysText').textContent = `${st.daysDone} / 25 Days Completed`;
+        document.getElementById('celebratePctText').textContent = st.overallPctStr;
+        document.getElementById('celebrateBar').style.width = (st.doneUnits > 0 || st.daysDone > 0 ? Math.max(4, st.overallPct) : 0) + '%';
+
+        const nextBtn = document.getElementById('btnCelebrateNext');
+        if (nextD && !autoNextDay) {
+          nextBtn.style.display = 'inline-flex';
+          nextBtn.textContent = `Continue to Day ${String(nextD.day).padStart(2, '0')} →`;
+        } else {
+          nextBtn.style.display = 'none';
+        }
+
+        document.getElementById('celebrateModal').classList.add('open');
+        launchConfetti();
       }
 
       /* =====================================================================
@@ -2504,6 +2916,134 @@
         showToast(`Opened Day ${String(nxt.day).padStart(2, '0')} (${nxt.shortDate})`);
       });
 
+      // Built-in Editable Focus Timer (persisted across browser & computer restarts)
+      let timerInterval = null;
+
+      function renderTimerDisplay() {
+        const secsLeft = Math.max(0, Number(state.timerSecondsLeft || 0));
+        const mins = String(Math.floor(secsLeft / 60)).padStart(2, '0');
+        const secs = String(secsLeft % 60).padStart(2, '0');
+        document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
+        const minInput = document.getElementById('timerMinutesInput');
+        if (minInput && document.activeElement !== minInput) {
+          minInput.value = String(state.timerPresetMins || 25);
+        }
+        document.getElementById('timerPill').classList.toggle('running', !!timerInterval);
+        document.getElementById('btnTimerToggle').textContent = timerInterval ? 'Pause' : 'Start';
+      }
+
+      function stopTimerInterval() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function completeTimerSession() {
+        stopTimerInterval();
+        const completedMins = state.timerPresetMins || 25;
+        state.timerEndAt = null;
+        state.timerSecondsLeft = completedMins * 60;
+        state.focusMinutes = (state.focusMinutes || 0) + completedMins;
+        saveState();
+        renderTimerDisplay();
+        renderActiveView();
+        showToast(`Focus session complete! +${completedMins} mins logged.`);
+      }
+
+      function startTimerLoop() {
+        stopTimerInterval();
+        if (!state.timerEndAt) {
+          const baseSecs = state.timerSecondsLeft > 0 ? state.timerSecondsLeft : (state.timerPresetMins * 60);
+          state.timerEndAt = Date.now() + baseSecs * 1000;
+          saveState();
+        }
+        timerInterval = setInterval(() => {
+          const rem = Math.ceil((state.timerEndAt - Date.now()) / 1000);
+          if (rem > 0) {
+            state.timerSecondsLeft = rem;
+            renderTimerDisplay();
+          } else {
+            completeTimerSession();
+          }
+        }, 500);
+        renderTimerDisplay();
+      }
+
+      function reconcileTimerOnBoot() {
+        if (state.timerEndAt) {
+          const rem = Math.ceil((state.timerEndAt - Date.now()) / 1000);
+          if (rem > 0) {
+            state.timerSecondsLeft = rem;
+            startTimerLoop();
+          } else {
+            completeTimerSession();
+          }
+        } else {
+          renderTimerDisplay();
+        }
+      }
+
+      document.getElementById('btnTimerToggle').addEventListener('click', () => {
+        if (timerInterval) {
+          if (state.timerEndAt) {
+            state.timerSecondsLeft = Math.max(1, Math.ceil((state.timerEndAt - Date.now()) / 1000));
+          }
+          state.timerEndAt = null;
+          stopTimerInterval();
+          saveState();
+          renderTimerDisplay();
+        } else {
+          startTimerLoop();
+        }
+      });
+
+      const timerMinutesInput = document.getElementById('timerMinutesInput');
+      function applyCustomMinutes() {
+        let val = parseInt(timerMinutesInput.value, 10);
+        if (isNaN(val) || val < 1) val = 1;
+        if (val > 360) val = 360;
+        timerMinutesInput.value = String(val);
+        stopTimerInterval();
+        state.timerEndAt = null;
+        state.timerPresetMins = val;
+        state.timerSecondsLeft = val * 60;
+        saveState();
+        renderTimerDisplay();
+      }
+      timerMinutesInput.addEventListener('change', applyCustomMinutes);
+      timerMinutesInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          applyCustomMinutes();
+          timerMinutesInput.blur();
+        }
+      });
+
+      document.getElementById('btnTimerReset').addEventListener('click', () => {
+        stopTimerInterval();
+        state.timerEndAt = null;
+        state.timerSecondsLeft = (state.timerPresetMins || 25) * 60;
+        saveState();
+        renderTimerDisplay();
+      });
+
+      window.addEventListener('beforeunload', saveState);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') saveState();
+      });
+
+      const celebrateModal = document.getElementById('celebrateModal');
+      document.getElementById('btnCloseCelebrate').addEventListener('click', () => celebrateModal.classList.remove('open'));
+      celebrateModal.addEventListener('click', e => {
+        if (e.target === celebrateModal) celebrateModal.classList.remove('open');
+      });
+      document.getElementById('btnCelebrateNext').addEventListener('click', () => {
+        celebrateModal.classList.remove('open');
+        if (celebrateTargetNextDay) {
+          navigateTo('roadmap', { day: celebrateTargetNextDay });
+        }
+      });
+
       document.getElementById('btnPrint').addEventListener('click', () => window.print());
 
       const resetModal = document.getElementById('resetModal');
@@ -2526,6 +3066,8 @@
         searchDropdown.classList.remove('open');
         searchDropdown.innerHTML = '';
         resetModal.classList.remove('open');
+        stopTimerInterval();
+        renderTimerDisplay();
         navigateTo(keepView);
         showToast('All progress and mistake logs cleared.');
       });
@@ -2561,13 +3103,15 @@
         if (compNext) {
           const cur = Number(compNext.getAttribute('data-cur'));
           const nxt = Number(compNext.getAttribute('data-next'));
+          const wasDone = !!state.checks[dayCheckId(cur)];
           setDayComplete(cur, true);
           state.selectedDay = nxt;
           saveState();
           renderRoadmap();
           updateGlobalHeader();
           window.scrollTo({ top: 0, behavior: 'smooth' });
-          showToast(`Day ${String(cur).padStart(2, '0')} complete! Moved to Day ${String(nxt).padStart(2, '0')}.`);
+          if (!wasDone) triggerDayCelebration(cur, nxt);
+          else showToast(`Moved to Day ${String(nxt).padStart(2, '0')}.`);
           return;
         }
         const toggleGrp = e.target.closest('[data-toggle-group]');
@@ -2575,6 +3119,7 @@
           const [dNum, gIdx] = toggleGrp.getAttribute('data-toggle-group').split(':').map(Number);
           const dayObj = DAYS_25.find(x => x.day === dNum);
           if (!dayObj || !dayObj.problemGroups || !dayObj.problemGroups[gIdx]) return;
+          const wasDone = !!state.checks[dayCheckId(dNum)];
           const items = dayObj.problemGroups[gIdx].items;
           const allChecked = items.every((_, pIdx) => !!state.checks[probId(dNum, gIdx, pIdx)]);
           items.forEach((_, pIdx) => { state.checks[probId(dNum, gIdx, pIdx)] = !allChecked; });
@@ -2582,6 +3127,45 @@
           saveState();
           renderRoadmap();
           updateGlobalHeader();
+          if (!wasDone && state.checks[dayCheckId(dNum)]) triggerDayCelebration(dNum);
+          return;
+        }
+        if (e.target.closest('#btnOpenRevisionQueue')) {
+          navigateTo('revisions');
+          return;
+        }
+        if (e.target.closest('#btnClearSolvedFlags')) {
+          const flagged = getFlaggedProblems();
+          let cleared = 0;
+          flagged.forEach(f => {
+            if (f.done && state.flags && state.flags[f.pid]) {
+              delete state.flags[f.pid];
+              cleared++;
+            }
+          });
+          saveState();
+          renderActiveView();
+          showToast(`Cleared ${cleared} solved flag${cleared === 1 ? '' : 's'}.`);
+          return;
+        }
+        const flagBtn = e.target.closest('[data-flag-prob]');
+        if (flagBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          const pid = flagBtn.getAttribute('data-flag-prob');
+          state.flags = state.flags || {};
+          state.flags[pid] = !state.flags[pid];
+          if (!state.flags[pid]) delete state.flags[pid];
+          saveState();
+          renderActiveView();
+          showToast(state.flags[pid] ? 'Flagged for revision queue' : 'Removed from revision queue');
+          return;
+        }
+        const trkTab = e.target.closest('[data-trk-tab]');
+        if (trkTab) {
+          state.trackerTab = trkTab.getAttribute('data-trk-tab');
+          saveState();
+          renderTracker();
           return;
         }
         if (e.target.closest('#btnOpenMistakeLog')) {
@@ -2625,15 +3209,22 @@
         if (chkId) {
           const dayDoneMatch = chkId.match(/^day-(\d+)-done$/);
           const subTaskMatch = chkId.match(/^day-(\d+)-(?:con|g\d+-p|code|mcrt)/);
+          const affectedDay = dayDoneMatch ? Number(dayDoneMatch[1]) : (subTaskMatch ? Number(subTaskMatch[1]) : null);
+          const wasDayDone = affectedDay ? !!state.checks[dayCheckId(affectedDay)] : false;
+
           if (dayDoneMatch) {
-            setDayComplete(Number(dayDoneMatch[1]), e.target.checked);
+            setDayComplete(affectedDay, e.target.checked);
           } else {
             state.checks[chkId] = e.target.checked;
-            if (subTaskMatch) syncDayFromSubtasks(Number(subTaskMatch[1]));
+            if (subTaskMatch) syncDayFromSubtasks(affectedDay);
           }
           saveState();
           renderActiveView();
-          if (e.target.checked) showToast('Saved!');
+          if (affectedDay && !wasDayDone && state.checks[dayCheckId(affectedDay)]) {
+            triggerDayCelebration(affectedDay);
+          } else if (e.target.checked) {
+            showToast('Saved!');
+          }
           return;
         }
         const ttId = e.target.getAttribute('data-tt-id');
@@ -2690,6 +3281,7 @@
 
       // Boot
       renderActiveView();
+      reconcileTimerOnBoot();
     })();
   </script>
 </body>
